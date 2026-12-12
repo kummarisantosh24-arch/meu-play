@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload - Meu Tube</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #141414;
+            color: white;
+        }
+        header {
+            padding: 18px 24px;
+            background: #242424;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        a { color: white; text-decoration: none; }
+        main { max-width: 650px; margin: 35px auto; padding: 20px; }
+        .card {
+            background: #242424;
+            padding: 24px;
+            border-radius: 14px;
+        }
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            background: #181818;
+            color: white;
+        }
+        button {
+            background: #ff453a;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>▶ Meu Tube</strong>
+        <a href="{{ url_for('home') }}">← Home</a>
+    </header>
+
+    <main>
+        <h1>Upload a Video</h1>
+        <p>Share your favourite moments with the Meu Tube community.</p>
+
+        <div class="card">
+            <form action="{{ url_for('upload') }}" method="POST"
+                  enctype="multipart/form-data">
+                <label for="title">Video title</label>
+                <input id="title" name="title" type="text" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description"></textarea>
+
+                <label for="video">Choose a video</label>
+                <input id="video" name="video" type="file"
+                       accept="video/mp4,video/webm,video/ogg" required>
+
+                <button type="submit">Upload Video</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
+

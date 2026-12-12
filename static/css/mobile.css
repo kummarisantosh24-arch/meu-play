@@ -1,0 +1,312 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+}
+
+img, video, iframe {
+    max-width: 100%;
+}
+
+video {
+    height: auto;
+}
+
+button, input, textarea, select {
+    max-width: 100%;
+    font: inherit;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 240px), 1fr)
+    );
+    gap: 16px;
+    padding: 16px;
+}
+
+.container {
+    width: min(100%, 1200px);
+    margin: auto;
+    padding: 16px;
+}
+
+@media (max-width: 768px) {
+    .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    button {
+        min-height: 44px;
+    }
+
+    video {
+        width: 100%;
+    }
+}
+
+:root {
+    --site-background: #080d18;
+    --site-surface: #111a2b;
+    --site-surface-raised: #19253a;
+    --site-border: #2a3952;
+    --site-text: #eff5ff;
+    --site-muted: #aab8cf;
+    --site-accent: #57dfd0;
+    --site-accent-dark: #7568e8;
+}
+
+html:not([data-theme="light"]) {
+    color-scheme: dark;
+}
+
+html:not([data-theme="light"]) body:not(.light) {
+    background:
+        radial-gradient(ellipse at 12% 0%, rgb(64 221 210 / 12%), transparent 38rem),
+        radial-gradient(ellipse at 92% 18%, rgb(137 112 255 / 12%), transparent 34rem),
+        var(--site-background) !important;
+    background-attachment: fixed;
+    color: var(--site-text) !important;
+}
+
+html:not([data-theme="light"]) body:not(.light) :is(
+    .card,
+    .form-card,
+    .section,
+    .setting,
+    .content-card,
+    .profile-card,
+    .profile-sidebar,
+    .brand-banner,
+    .legal-card,
+    .legal-hero,
+    .settings-section,
+    .stat-box,
+    .download-tile,
+    .video-download-item,
+    .plan,
+    .package-card,
+    .checkout-panel,
+    .campaign-card,
+    .payment-card,
+    .table-container,
+    .video,
+    .empty,
+    .empty-state,
+    .subscription-card,
+    .plan-card,
+    .mini-video-card,
+    .stage-card,
+    .properties-card,
+    .timeline-card,
+    .home-video-card
+) {
+    background: linear-gradient(
+        145deg,
+        rgb(20 31 49 / 96%),
+        rgb(13 21 36 / 96%)
+    ) !important;
+    border-color: var(--site-border) !important;
+    color: var(--site-text) !important;
+    box-shadow:
+        0 14px 36px rgb(0 0 0 / 22%),
+        inset 0 1px 0 rgb(255 255 255 / 3%);
+}
+
+html:not([data-theme="light"]) body:not(.light) :is(
+    .navbar,
+    .legal-topbar,
+    .meu-mini-header,
+    .topbar,
+    .profile-sidebar,
+    .sidebar
+) {
+    background-color: var(--site-background) !important;
+    border-color: var(--site-border) !important;
+    color: var(--site-text) !important;
+}
+
+html:not([data-theme="light"]) body:not(.light) .page-badge {
+    background: rgb(49 178 174 / 18%) !important;
+    color: var(--site-accent) !important;
+}
+
+html:not([data-theme="light"]) body:not(.light) > header:not(.hero) {
+    background-color: var(--site-background) !important;
+    border-color: var(--site-border) !important;
+    color: var(--site-text) !important;
+}
+
+html:not([data-theme="light"]) body:not(.light) :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select
+) {
+    background-color: var(--site-surface-raised) !important;
+    border-color: var(--site-border) !important;
+    color: var(--site-text) !important;
+}
+
+html:not([data-theme="light"]) body:not(.light) :is(
+    button[type="submit"],
+    input[type="submit"],
+    .btn,
+    a.button,
+    .submit-btn,
+    .accept-button,
+    .button-primary,
+    .new-project,
+    .home-primary-link,
+    .home-create-button
+) {
+    background: linear-gradient(
+        115deg,
+        var(--site-accent),
+        var(--site-accent-dark)
+    ) !important;
+    border-color: transparent !important;
+    color: #08131d !important;
+    box-shadow: 0 8px 20px rgb(72 194 206 / 20%);
+    transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+html:not([data-theme="light"]) body:not(.light) :is(
+    button[type="submit"],
+    input[type="submit"],
+    .btn,
+    a.button,
+    .submit-btn,
+    .accept-button,
+    .button-primary,
+    .new-project,
+    .home-primary-link,
+    .home-create-button
+):hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 11px 26px rgb(72 194 206 / 28%);
+}
+
+html:not([data-theme="light"]) body:not(.light) :is(
+    .button-subtle,
+    button.secondary
+) {
+    background: var(--site-surface-raised) !important;
+    border-color: var(--site-border) !important;
+    color: var(--site-text) !important;
+}
+
+html:not([data-theme="light"]) body:not(.light) :is(
+    .error,
+    .message,
+    .notice
+) {
+    background: #182638 !important;
+    border-color: #31516b !important;
+    color: #a9e8e4 !important;
+}
+
+html:not([data-theme="light"]) body:not(.light) :is(
+    table,
+    th,
+    td
+) {
+    background-color: var(--site-surface) !important;
+    border-color: var(--site-border) !important;
+    color: var(--site-text) !important;
+}
+
+html:not([data-theme="light"]) body:not(.light) a:hover {
+    color: var(--site-accent) !important;
+}
+
+html:not([data-theme="light"]) body:not(.light) :focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+}
+
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--site-text);
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.navbar strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.site-logo-mark {
+    display: inline-grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    place-items: center;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--site-accent), var(--site-accent-dark));
+    box-shadow: 0 5px 16px rgb(87 223 208 / 25%);
+    color: #08131d;
+    font: 800 19px/1 Arial, sans-serif;
+}
+
+a.logo,
+.watch-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--site-text);
+    text-decoration: none;
+}
+
+.legal-brand-mark,
+.brand-mark,
+.meu-brand-mark,
+.banner-mark {
+    background: linear-gradient(135deg, var(--site-accent), var(--site-accent-dark)) !important;
+    border-color: rgb(87 223 208 / 60%) !important;
+    box-shadow: 0 5px 18px rgb(87 223 208 / 22%) !important;
+    color: #08131d !important;
+}
+
+.home-sidebar-logo {
+    display: inline-grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--site-accent), var(--site-accent-dark));
+    color: #08131d !important;
+}
+

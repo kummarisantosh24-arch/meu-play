@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn what information Meu Play handles and how the application uses it.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ canonical_base_url }}/privacy-policy">
+    <title>Privacy Policy - Meu Play</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='legal.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body class="legal-body">
+    <header class="legal-topbar">
+        <a class="legal-brand" href="{{ url_for('home') }}">
+            <span class="legal-brand-mark" aria-hidden="true"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span>
+            <span>Meu Play</span>
+        </a>
+        <a class="legal-top-link" href="{{ url_for('profile', tab='settings') }}#settings">Settings</a>
+    </header>
+
+    <main class="legal-main">
+        <section class="legal-hero">
+            <div class="legal-icon" aria-hidden="true">🔒</div>
+            <p class="legal-eyebrow">Your information</p>
+            <h1>Privacy Policy</h1>
+            <p>This policy describes information the current Meu Play application handles, where it is stored, and the choices and limitations that apply. It is not a promise of encryption, a particular retention period, or automatic account deletion.</p>
+        </section>
+
+        <div class="legal-content">
+            <section class="legal-card">
+                <h2><span aria-hidden="true">👋</span> Introduction</h2>
+                <p>Meu Play is a video-sharing application. This policy applies when you browse the site, create an account, upload videos, comment, or use account settings. The policy describes the application as currently implemented; hosting and third-party providers may have their own privacy terms.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">🗂️</span> Information handled by the application</h2>
+                <ul>
+                    <li><strong>Account and profile:</strong> username, email address, password hash, and account creation time. The application stores a password hash rather than the plain password.</li>
+                    <li><strong>Videos and Creator Studio media:</strong> uploaded video files and associated titles, descriptions, filenames, uploader association, and upload time. Creator Studio projects store a project title and editing settings; their uploaded video, image, and audio assets are kept in the configured application data directory and associated with the account that uploaded them. Mini-video metadata can include song names and hashtags.</li>
+                    <li><strong>AI text requests:</strong> if a server administrator configures an AI provider, the prompt you submit for titles, descriptions, scripts, or editing suggestions is sent to that provider to generate a response. Do not include information you do not want that provider to process.</li>
+                    <li><strong>Activity and interactions:</strong> comments and their display names, likes, saved-video records, video reports, and per-viewer video-view records.</li>
+                    <li><strong>Ad requests:</strong> if you submit a campaign, the application stores the campaign and advertiser details, contact email, destination URL, payment and review status, and requested dates.</li>
+                </ul>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">🔎</span> Search, activity, and browser storage</h2>
+                <p>The inspected application does not currently have a database feature that saves search history. Search terms may be included in a page URL when searching, and may appear in browser history or infrastructure request logs outside the application database. The “save search history” setting currently stores a preference in browser local storage; it does not itself create server-side search history.</p>
+                <p>Theme, language, playback, download, and other preference controls are stored in the browser's local storage. The application also uses a Flask session cookie for session data such as the signed-in user identifier and form-protection token.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">🍪</span> Cookies and session information</h2>
+                <p>Flask's default session cookie is signed so the application can detect changes; it is not encrypted by that signing. The application configures the cookie as HTTP-only and SameSite=Lax. The Secure flag is enabled only when the <code>MEUTUBE_HTTPS=1</code> environment setting is used. A two-hour lifetime is configured for permanent sessions; the application does not mark every session permanent.</p>
+                <p>These controls do not replace HTTPS. Browser local storage is separate from cookies and remains subject to the browser's storage behavior.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">🗄️</span> Storage and retention</h2>
+                <p>The application uses SQLite database files and configured directories for uploaded videos and Creator Studio media. Their physical location depends on the deployment and the <code>MEUTUBE_DATA_DIR</code> configuration. The project includes database backup and recovery files; the application does not define a universal retention schedule for those files. Creator Studio does not currently provide self-service deletion for saved projects or their media.</p>
+                <p>The current application has no self-service account or data deletion feature. To request deletion or ask about retention, contact <strong class="legal-link">[PRIVACY CONTACT EMAIL]</strong>. A request may require verification, and copies in backups or systems operated by service providers may not be removed immediately.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">🎯</span> How information is used</h2>
+                <p>Information is used to create and manage accounts, display and deliver videos, provide comments and other interactions, process downloads, respond to reports, administer campaign requests, operate and protect the application, and save and reopen Creator Studio projects. Editing previews and exports are processed in your browser. If a server AI provider is configured, your text prompt and the relevant task instruction are sent to that provider; uploaded media and account passwords are not included in the AI request.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">🛡️</span> Security practices</h2>
+                <p>The application hashes passwords using Werkzeug's password-hashing utilities, uses a signed Flask session, configures HTTP-only and SameSite=Lax session cookies, and sets several browser security headers. These controls do not mean that database files, video files, backups, or all network connections are encrypted. The actual protections also depend on how the application is hosted and configured. No system can be guaranteed completely secure.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">⚙️</span> Third-party services and integrations</h2>
+                <p>The upload moderation code can use Google Cloud Storage, Google Cloud Video Intelligence, and Google Cloud Vision. When the relevant Google credentials and bucket are configured, uploaded videos are staged in Cloud Storage and submitted for explicit-content checks; uploaded thumbnails can be sent to Vision for safe-search checks. Those services receive the content needed for these checks and handle it under their own terms and privacy practices. Google Cloud moderation must be configured for this upload workflow to operate.</p>
+                <p>Creator Studio's text assistant uses an OpenAI-compatible API only when the server administrator configures its API key and endpoint. Prompts are processed under the configured provider's terms. Video generation, image generation, automatic subtitles, and background removal are not connected to a provider and are shown as unavailable. Studio editing and image export run in the browser; video export uses the browser's recording support.</p>
+                <p>Voice recognition, when used, relies on the browser's Web Speech API; audio recognition processing is governed by the browser and its provider, not by the Meu Play database. The app also links to external sites, which are governed by their own policies. No Google Drive upload integration is implemented by the current application.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">📤</span> Sharing and disclosure</h2>
+                <p>Meu Play does not publish a blanket claim that information is never shared. Content you upload and comments you post are made available through the platform's features. Information may be processed by the service providers described above when their integrations are configured, by the people who operate the deployment, or when disclosure is required to address legal or safety obligations. The exact hosting provider and its practices depend on the deployment.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">👤</span> Your privacy rights</h2>
+                <p>Depending on your location, you may have rights to access, correct, or request deletion of personal information, or to object to certain processing. Contact <strong class="legal-link">[PRIVACY CONTACT EMAIL]</strong> with your request. The application does not currently provide a self-service privacy dashboard or account deletion control.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">🧒</span> Children's privacy</h2>
+                <p>Meu Play is not designed to collect information from children who are below the minimum age allowed by applicable law. The current application does not include age verification. If you believe a child has provided account information, contact <strong class="legal-link">[PRIVACY CONTACT EMAIL]</strong> so the request can be reviewed.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">🔄</span> Policy updates</h2>
+                <p>This policy may be updated as the application changes. When an important change requires renewed consent, the application will request acceptance of the new policy version before a signed-in user continues using protected features. The version and acceptance time are recorded with the account.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">✉️</span> Contact</h2>
+                <p>For privacy questions or requests, contact <strong class="legal-link">[PRIVACY CONTACT EMAIL]</strong>. Replace this placeholder with a monitored contact address before public launch.</p>
+                <p>Read the <a class="legal-link" href="{{ url_for('terms_conditions') }}">Terms and Conditions</a> and <a class="legal-link" href="{{ url_for('community_guidelines') }}">Community Guidelines</a>.</p>
+            </section>
+        </div>
+        <p class="legal-version">Policy version {{ policy_version }}</p>
+    </main>
+
+    {% include "_navigation.html" %}
+</body>
+</html>
+

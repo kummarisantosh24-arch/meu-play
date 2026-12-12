@@ -1,0 +1,444 @@
+/* ==========================================
+   MEU PLAY - RESPONSIVE DESIGN SYSTEM
+   Shared bottom navigation - desktop/mobile
+   ========================================== */
+
+:root {
+    --meu-red: #ff0033;
+    --meu-bg: #0f0f0f;
+    --meu-nav-bg: #0f0f0f;
+    --meu-nav-border: #303030;
+    --meu-transition: 260ms;
+    --meu-nav-height: 76px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    animation: meuPageEnter .35s ease both;
+}
+
+@keyframes meuPageEnter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+body.meu-page-leaving {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+/* Give page content room above the fixed navigation */
+body:has(.meu-app-nav) {
+    padding-left: 0 !important;
+    padding-bottom: calc(var(--meu-nav-height) + 24px) !important;
+}
+
+/* ==========================================
+   SHARED BOTTOM NAVIGATION
+   ========================================== */
+
+.meu-app-nav {
+    position: fixed !important;
+    top: auto !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+    min-height: var(--meu-nav-height);
+
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: stretch;
+
+    gap: 4px;
+    margin: 0 !important;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+
+    box-sizing: border-box;
+    overflow: visible;
+
+    background: rgba(24, 24, 24, .98);
+    border-top: 1px solid var(--meu-nav-border);
+    border-right: 0;
+    box-shadow: 0 -5px 24px rgba(0, 0, 0, .28);
+
+    z-index: 99999 !important;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.meu-app-nav a {
+    position: relative;
+    min-width: 0;
+    min-height: 56px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    padding: 6px 3px;
+
+    color: #eeeeee;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+
+    border-radius: 10px;
+    background: transparent;
+
+    transition:
+        color var(--meu-transition) ease,
+        background var(--meu-transition) ease,
+        transform var(--meu-transition) ease;
+}
+
+.meu-app-nav a:hover {
+    color: #ffffff;
+    background: rgba(255, 48, 48, .12);
+}
+
+.meu-app-nav a.is-active {
+    color: var(--meu-red);
+    background: rgba(255, 48, 48, .12);
+    font-weight: 700;
+}
+
+.meu-app-nav a.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 28%;
+    width: 44%;
+    height: 3px;
+    border-radius: 0 0 5px 5px;
+    background: var(--meu-red);
+}
+
+/* SVG navigation icons */
+.meu-app-nav .meu-nav-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    flex: 0 0 24px;
+    font-size: initial;
+    line-height: 1;
+    overflow: visible;
+}
+
+/* Keyboard accessibility */
+.meu-app-nav a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--meu-red);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   BUTTONS AND VIDEO CARDS
+   ========================================== */
+
+button,
+.btn,
+.meu-button {
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        filter .2s ease;
+}
+
+button:hover,
+.btn:hover,
+.meu-button:hover {
+    filter: brightness(1.12);
+}
+
+button:active,
+.btn:active,
+.meu-button:active {
+    transform: scale(.96);
+}
+
+.video-card,
+.video-item,
+.video-card img,
+.video-item img {
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.video-card:hover,
+.video-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+}
+
+.video-card img:hover,
+.video-item img:hover {
+    transform: scale(1.025);
+}
+
+.meu-ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(255, 255, 255, .35);
+    transform: scale(0);
+    animation: meuRipple .55s ease-out forwards;
+}
+
+@keyframes meuRipple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   MOBILE NAVIGATION
+   ========================================== */
+
+@media (max-width: 800px) {
+    :root {
+        --meu-nav-height: 72px;
+    }
+
+    body:has(.meu-app-nav) {
+        padding-left: 0 !important;
+        padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+    }
+
+    .meu-app-nav {
+        min-height: 64px;
+        gap: 1px;
+        padding: 6px 3px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .meu-app-nav a {
+        min-height: 54px;
+        gap: 4px;
+        padding: 5px 1px;
+        font-size: 10px;
+        border-radius: 8px;
+    }
+
+    .meu-app-nav .meu-nav-icon {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        flex-basis: 22px;
+    }
+
+    .meu-app-nav a:hover {
+        transform: none;
+    }
+
+    .video-card:hover,
+    .video-item:hover {
+        transform: none;
+    }
+}
+
+/* Small screens */
+@media (max-width: 360px) {
+    .meu-app-nav a {
+        font-size: 9px;
+    }
+
+    .meu-app-nav {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* Highlighted Meu Play Create navigation */
+.meu-app-nav a.meu-nav-create {
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.meu-app-nav a.meu-nav-create .meu-nav-icon {
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    border-radius: 9px;
+    background: #ff3030;
+    color: #ffffff;
+}
+
+.meu-app-nav a.meu-nav-create.is-active {
+    color: #ff3030;
+}
+
+/* ============================================
+   MEU PLAY GLOBAL BOTTOM NAVIGATION
+   Applies to EVERY page containing the nav
+   ============================================ */
+
+html body:has(nav.meu-app-nav) {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom)) !important;
+    padding-left: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html body:has(nav.meu-app-nav) nav.meu-app-nav,
+html body.home-page nav.meu-app-nav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+
+    position: fixed !important;
+    top: auto !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 76px !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 7px 5px calc(7px + env(safe-area-inset-bottom)) !important;
+
+    box-sizing: border-box !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+
+    background: #111218 !important;
+    border-top: 1px solid #383840 !important;
+    box-shadow: 0 -5px 22px rgba(0,0,0,.35) !important;
+
+    z-index: 2147483647 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+
+    transform: none !important;
+}
+
+/* Five equally spaced navigation buttons */
+html body:has(nav.meu-app-nav) nav.meu-app-nav a {
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 0 !important;
+    min-height: 58px !important;
+    height: 100% !important;
+
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 5px 1px !important;
+
+    color: #c5c5cc !important;
+    text-decoration: none !important;
+    text-align: center !important;
+
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+
+    white-space: nowrap !important;
+    overflow: visible !important;
+    border-radius: 10px !important;
+}
+
+/* Navigation icons */
+html body:has(nav.meu-app-nav) .meu-app-nav .meu-nav-icon {
+    display: block !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Selected page */
+html body:has(nav.meu-app-nav) .meu-app-nav a.is-active {
+    color: #ff3030 !important;
+    font-weight: 800 !important;
+    background: rgba(255,48,48,.10) !important;
+}
+
+/* Create button */
+html body:has(nav.meu-app-nav) .meu-app-nav a.meu-nav-create {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+/* Keep page content above the navigation */
+html body:has(nav.meu-app-nav) {
+    scroll-padding-bottom: 100px !important;
+}
+
+/* Mobile layout */
+@media screen and (max-width: 800px) {
+
+    html body:has(nav.meu-app-nav) {
+        padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+    }
+
+    html body:has(nav.meu-app-nav) nav.meu-app-nav,
+    html body.home-page nav.meu-app-nav {
+        min-height: 68px !important;
+        padding: 5px 2px calc(5px + env(safe-area-inset-bottom)) !important;
+    }
+
+    html body:has(nav.meu-app-nav) nav.meu-app-nav a {
+        min-height: 56px !important;
+        gap: 4px !important;
+        padding: 5px 0 !important;
+        font-size: 10px !important;
+    }
+
+    html body:has(nav.meu-app-nav) .meu-app-nav .meu-nav-icon {
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px !important;
+    }
+}
+
+/* Very small phones */
+@media screen and (max-width: 360px) {
+    html body:has(nav.meu-app-nav) nav.meu-app-nav a {
+        font-size: 9px !important;
+    }
+}
+
+@media screen and (min-width: 801px) {
+    html body.home-page:has(nav.meu-app-nav) nav.meu-app-nav {
+        display: none !important;
+    }
+
+    html body.home-page:has(nav.meu-app-nav) {
+        padding-bottom: 0 !important;
+    }
+}
+

@@ -1,0 +1,285 @@
+import os
+import sqlite3
+from pathlib import Path
+from datetime import datetime
+
+from flask import (
+    Flask,
+    request,
+    redirect,
+    url_for,
+    render_template_string,
+    flash,
+)
+
+app = Flask(__name__)
+app.secret_key = os.environ.get(
+    "SECRET_KEY", "meu-play-local-demo-key"
+)
+
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE = BASE_DIR / "meu_tube.db"
+
+
+def get_connection():
+    con = sqlite3.connect(DATABASE)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+def initialize_database():
+    with get_connection() as con:
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS videos (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                url TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL
+            )
+        """)
+
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS activity (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL DEFAULT 1,
+                video_id INTEGER NOT NULL,
+                kind TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                UNIQUE(user_id, video_id, kind)
+            )
+        """)
+
+
+def activity_action(user_id, video_id, kind, remove=False):
+    allowed_kinds = {
+        "history",
+        "watch_later",
+        "liked",
+    }
+
+    if kind not in allowed_kinds:
+        return False
+
+    with get_connection() as con:
+        if remove:
+            con.execute(
+                """
+                DELETE FROM activity
+                WHERE user_id = ? AND video_id = ? AND kind = ?
+                """,
+                (user_id, video_id, kind),
+            )
+        else:
+            con.execute(
+                """
+                INSERT INTO activity
+                    (user_id, video_id, kind, created_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(user_id, video_id, kind)
+                DO UPDATE SET created_at = excluded.created_at
+                """,
+                (
+                    user_id,
+                    video_id,
+                    kind,
+                    datetime.now().isoformat(timespec="seconds"),
+                ),
+            )
+
+    return True
+
+
+HOME_HTML = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Meu Play</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            color: #222;
+        }
+
+        header {
+            background: #fff;
+            padding: 16px 22px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #ddd;
+        }
+
+        header h2 {
+            margin: 0;
+            color: #e62117;
+        }
+
+        input, button {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            cursor: pointer;
+            background: #222;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            flex-wrap: wrap;
+            background: white;
+        }
+
+        nav a {
+            padding: 10px 14px;
+            border-radius: 20px;
+            background: #eee;
+            text-decoration: none;
+            color: #222;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .videos {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #0001;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .single-button {
+            padding: 10px 14px;
+            border-radius: 20px;
+            background: #eee;
+            text-decoration: none;
+            color: #222;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+    <a href="/settings" class="single-button">settings</a>
+
+  </body>
+    <!-- Meu Play Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="/">⌂ <span>Home</span></a>
+
+    <a href="/mini-videos">▶ <span>Mini Videos</span></a>
+
+    <a href="/create" class="create-btn">
+        <span class="plus">+</span>
+        <span>Create</span>
+    </a>
+
+    <a href="/subscriptions">▣ <span>Subscriptions</span></a>
+
+    <a href="/profile">♙ <span>You</span></a>
+</nav>
+/* Meu Play bottom navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background: #181818;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 9999;
+}
+
+.bottom-nav a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 12px;
+    flex: 1;
+}
+
+.bottom-nav a:first-child {
+    color: #ff7043;
+}
+
+.bottom-nav .plus {
+    font-size: 28px;
+    line-height: 25px;
+}
+
+.bottom-nav .create-btn {
+    font-weight: bold;
+}
+
+/* Keep page content above navigation */
+body {
+    padding-bottom: 80px;
+}
+
+explore meu play
+<div class="video-categories">
+    <a href="/">All</a>
+    <a href="/live">Live</a>
+    <a href="/music">Music</a>
+    <a href="/gaming">Gaming</a>
+    <a href="/podcasts">Podcasts</a>
+    <a href="/playables">Playables</a>
+    <a href="/memberships">Memberships</a>
+
+    </style>
+</div>
+.video-categories {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.video-categories a {
+    background: #303030;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.video-categories a:hover {
+    background: #ff7043;
+}

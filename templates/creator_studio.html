@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <meta name="studio-authenticated" content="{{ 'true' if studio_signed_in else 'false' }}">
+    <meta name="theme-color" content="#101116">
+    <title>Meu Play Creator Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='creator_studio.css') }}">
+    <script defer src="{{ url_for('static', filename='creator_studio.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+    <div class="studio-shell">
+        <aside class="sidebar" aria-label="Creator Studio">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="Meu Play home">
+                <span class="brand-mark"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span>
+                <span>MEU <b>PLAY</b><small>CREATOR STUDIO</small></span>
+            </a>
+            <button class="new-project" type="button" data-new-project>
+                <span aria-hidden="true">＋</span> New project
+            </button>
+            <p class="nav-label">WORKSPACE</p>
+            <nav class="studio-nav" aria-label="Main site navigation">
+                <a class="nav-item" href="/mini-videos">Mini Videos</a>
+                <a class="nav-item" href="/upload">Upload Video</a>
+                <a class="nav-item" href="/profile">Profile</a>
+            </nav>
+            <nav class="studio-nav" aria-label="Studio tools">
+                <button class="nav-item is-active" type="button" data-view="dashboard"><span>▦</span> Overview</button>
+                <button class="nav-item" type="button" data-view="editor"><span>▤</span> AI Video Editor</button>
+                <button class="nav-item" type="button" data-view="photo"><span>▧</span> AI Photo Editor</button>
+                <button class="nav-item" type="button" data-view="projects"><span>▣</span> My Projects <span class="nav-count" data-project-count>0</span></button>
+            </nav>
+            <p class="nav-label tools-label">CREATE WITH AI</p>
+            <nav class="studio-nav" aria-label="AI creation tools">
+                <button class="nav-item" type="button" data-feature="video_generation"><span>✦</span> Video generator</button>
+                <button class="nav-item" type="button" data-feature="image_generation"><span>✧</span> Image generator</button>
+                <button class="nav-item" type="button" data-feature="thumbnail"><span>▣</span> Thumbnail creator</button>
+                <button class="nav-item" type="button" data-feature="shorts"><span>▰</span> Mini Video Maker</button>
+                <button class="nav-item" type="button" data-feature="audio"><span>♫</span> Audio &amp; Voice</button>
+                <button class="nav-item" type="button" data-feature="text_animation"><span>T</span> Text animation</button>
+                <button class="nav-item" type="button" data-feature="background_removal"><span>◇</span> Background remover</button>
+                <button class="nav-item" type="button" data-feature="subtitles"><span>CC</span> Subtitles</button>
+                <button class="nav-item" type="button" data-feature="templates"><span>▦</span> Templates</button>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('home') }}">← Back to Meu Play</a>
+                <span class="secure-note"><i></i> Your workspace is private</span>
+            </div>
+        </aside>
+
+        <div class="studio-main">
+            <header class="topbar">
+                <div class="breadcrumb"><span>Meu Play</span><b>/</b><strong data-breadcrumb>Overview</strong></div>
+                <div class="topbar-actions">
+                    <label class="visually-hidden" for="project-title">Project name</label>
+                    <input id="project-title" class="project-title-input" type="text" maxlength="120" placeholder="Untitled project" data-project-title>
+                    <span class="save-indicator" data-save-status role="status">All changes saved</span>
+                    <button class="icon-button" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">☼</button>
+                    <button class="button button-subtle" type="button" data-save-project>Save project</button>
+                    <button class="button button-primary" type="button" data-export>Export <span aria-hidden="true">📤</span></button>
+                </div>
+            </header>
+
+            <main class="content">
+                <p class="notice" data-notice role="status" aria-live="polite" hidden></p>
+
+                <section class="view-panel" data-panel="dashboard">
+                    <div class="welcome-row">
+                        <div>
+                            <p class="eyebrow">YOUR CREATIVE WORKSPACE</p>
+                            <h1>Make something <span>remarkable.</span></h1>
+                            <p class="welcome-copy">Edit, create, and publish your next big idea — all in one place.</p>
+                        </div>
+                        <button class="button button-primary button-large" type="button" data-start-editing>＋ &nbsp;Start creating</button>
+                    </div>
+                    <div class="hero-card">
+                        <div class="hero-copy">
+                            <span class="pill"><span class="spark">✦</span> CREATOR STUDIO</span>
+                            <h2>Your story.<br>In the <em>making.</em></h2>
+                            <p>Bring your footage, photos, and ideas together in a polished editing workspace.</p>
+                            <button class="button hero-button" type="button" data-start-editing>Open video editor <span aria-hidden="true">→</span></button>
+                        </div>
+                        <div class="hero-art" aria-hidden="true">
+                            <div class="art-glow"></div><div class="art-frame">
+                                <span class="art-sun"></span><span class="art-mountain mountain-back"></span>
+                                <span class="art-mountain mountain-front"></span><span class="art-water"></span>
+                                <span class="art-play">▶</span>
+                            </div>
+                            <span class="art-chip chip-one">✦ &nbsp; Your next idea</span>
+                            <span class="art-chip chip-two">01 — STORYBOARD</span>
+                        </div>
+                    </div>
+
+                    <div class="section-heading">
+                        <div><p class="eyebrow">A TOOL FOR EVERY IDEA</p><h2>Choose your next move</h2></div>
+                    </div>
+                    <div class="tool-grid">
+                        <button class="tool-card featured-tool" type="button" data-view="editor">
+                            <span class="tool-icon icon-coral">▤</span><span class="tool-tag">EDIT</span>
+                            <strong>AI Video Editor</strong><small>Trim, arrange, style, and export your clips.</small><span class="tool-link">Open editor <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-view="photo">
+                            <span class="tool-icon icon-violet">▧</span><span class="tool-tag">EDIT</span>
+                            <strong>AI Photo Editor</strong><small>Adjust, crop, rotate, and create thumbnails.</small><span class="tool-link">Open editor <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-feature="video_generation">
+                            <span class="tool-icon icon-blue">▶</span><span class="tool-tag">GENERATE</span>
+                            <strong>AI Video Generator</strong><small>Create video from a prompt with a connected provider.</small><span class="tool-link">Check availability <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-feature="image_generation">
+                            <span class="tool-icon icon-green">✧</span><span class="tool-tag">GENERATE</span>
+                            <strong>AI Image Generator</strong><small>Turn a visual idea into original artwork.</small><span class="tool-link">Check availability <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-feature="thumbnail">
+                            <span class="tool-icon icon-amber">▣</span><span class="tool-tag">DESIGN</span>
+                            <strong>Thumbnail Creator</strong><small>Design a custom cover using your own imagery.</small><span class="tool-link">Open photo editor <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-feature="shorts">
+                            <span class="tool-icon icon-pink">▰</span><span class="tool-tag">REPURPOSE</span>
+                            <strong>Mini Video Maker</strong><small>Reframe a clip for vertical and square formats.</small><span class="tool-link">Open video editor <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-feature="audio">
+                            <span class="tool-icon icon-green">♫</span><span class="tool-tag">AUDIO</span>
+                            <strong>Audio &amp; Voice Studio</strong><small>Preview and organize audio alongside your clips.</small><span class="tool-link">Open video editor <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-feature="text_animation">
+                            <span class="tool-icon icon-blue">T</span><span class="tool-tag">MOTION</span>
+                            <strong>Text Animation Studio</strong><small>Add a title overlay to your video or thumbnail.</small><span class="tool-link">Open editor <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-feature="background_removal">
+                            <span class="tool-icon icon-violet">◇</span><span class="tool-tag">AI EDIT</span>
+                            <strong>Background Remover</strong><small>Connect a background-removal provider to get started.</small><span class="tool-link">Check availability <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-feature="subtitles">
+                            <span class="tool-icon icon-amber">CC</span><span class="tool-tag">ACCESSIBILITY</span>
+                            <strong>Subtitle Generator</strong><small>Caption generation is available when a speech service is connected.</small><span class="tool-link">Check availability <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-feature="templates">
+                            <span class="tool-icon icon-pink">▦</span><span class="tool-tag">STARTER KITS</span>
+                            <strong>Video Templates</strong><small>Start with a clean landscape, portrait, or square canvas.</small><span class="tool-link">Choose a format <b>→</b></span>
+                        </button>
+                        <button class="tool-card" type="button" data-view="projects">
+                            <span class="tool-icon icon-blue">▣</span><span class="tool-tag">LIBRARY</span>
+                            <strong>My Projects</strong><small>Reopen your saved Creator Studio projects.</small><span class="tool-link">View projects <b>→</b></span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="view-panel" data-panel="editor" hidden>
+                    <div class="page-heading">
+                        <div><p class="eyebrow">VIDEO WORKSPACE</p><h1>AI Video Editor</h1><p>Shape your clips, fine-tune the look, and export a preview of your edit.</p></div>
+                        <button class="button button-subtle" type="button" data-open-files="video">＋ Add media</button>
+                    </div>
+                    <input class="visually-hidden" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.ogg,.mov" multiple data-video-files>
+                    <input class="visually-hidden" type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/mp4,.mp3,.wav,.ogg,.m4a,.aac" multiple data-audio-files>
+                    <div class="editor-layout">
+                        <section class="editor-stage-card">
+                            <div class="stage-toolbar"><span class="live-dot"></span><span data-preview-label>PREVIEW</span><span class="stage-resolution" data-resolution>16:9</span></div>
+                            <div class="preview-wrap" data-video-wrap>
+                                <video class="preview-video" data-video-preview playsinline preload="metadata"></video>
+                                <canvas class="preview-canvas" data-video-canvas width="960" height="540"></canvas>
+                                <div class="preview-empty" data-video-empty>
+                                    <span class="empty-play">▶</span><strong>Your next story starts here</strong>
+                                    <small>Add a clip to preview and edit it.</small>
+                                    <button class="button button-primary" type="button" data-open-files="video">Choose video</button>
+                                </div>
+                            </div>
+                            <div class="player-controls">
+                                <button class="icon-button" type="button" data-play aria-label="Play or pause">▶</button>
+                                <span class="time-display" data-time>00:00 / 00:00</span>
+                                <input class="seek-slider" type="range" min="0" max="1000" value="0" aria-label="Seek video" data-seek>
+                                <button class="icon-button" type="button" data-mute aria-label="Mute or unmute">♫</button>
+                                <select class="speed-select" aria-label="Playback speed" data-speed>
+                                    <option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+                                    <option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+                                </select>
+                            </div>
+                        </section>
+
+                        <aside class="properties-card">
+                            <div class="properties-heading"><h2>Clip settings</h2><span class="subtle-text" data-selected-name>No clip selected</span></div>
+                            <label class="control-label" for="trim-start">Trim range <span>IN / OUT (SEC)</span></label>
+                            <div class="trim-fields">
+                                <input id="trim-start" type="number" min="0" step="0.1" value="0" aria-label="Clip start time" data-trim-start>
+                                <span>—</span>
+                                <input id="trim-end" type="number" min="0" step="0.1" value="0" aria-label="Clip end time" data-trim-end>
+                                <button class="small-button" type="button" data-apply-trim>Apply</button>
+                            </div>
+                            <div class="setting-row"><label for="aspect-ratio">Canvas format</label>
+                                <select id="aspect-ratio" data-aspect><option value="16:9">Landscape · 16:9</option><option value="9:16">Portrait · 9:16</option><option value="1:1">Square · 1:1</option></select>
+                            </div>
+                            <div class="setting-row"><label for="video-filter">Look</label>
+                                <select id="video-filter" data-filter><option value="none">Original</option><option value="warm">Warm</option><option value="mono">Monochrome</option><option value="fade">Soft fade</option><option value="vivid">Vivid</option></select>
+                            </div>
+                            <div class="setting-row"><label for="brightness">Brightness <span data-brightness-value>100%</span></label><input id="brightness" type="range" min="50" max="150" value="100" data-brightness></div>
+                            <div class="setting-row"><label for="contrast">Contrast <span data-contrast-value>100%</span></label><input id="contrast" type="range" min="50" max="150" value="100" data-contrast></div>
+                            <div class="setting-row"><label for="overlay-text">Title overlay</label><input id="overlay-text" type="text" maxlength="100" placeholder="Add a title..." data-overlay-text></div>
+                            <div class="transform-actions">
+                                <button class="small-button" type="button" data-rotate>↻ Rotate</button>
+                                <button class="small-button" type="button" data-flip>⇋ Flip</button>
+                                <button class="small-button" type="button" data-split>✂ Split here</button>
+                            </div>
+                            <div class="ai-assist">
+                                <div><span class="spark">✦</span><strong>AI creative assistant</strong></div>
+                                <p>Get title ideas, descriptions, scripts, or editing tips for your video.</p>
+                                <label class="visually-hidden" for="ai-prompt">Topic or project notes</label>
+                                <textarea id="ai-prompt" rows="2" maxlength="5000" placeholder="Describe your video idea..." data-ai-prompt></textarea>
+                                <div class="ai-actions">
+                                    <select aria-label="AI text tool" data-ai-action><option value="titles">Title ideas</option><option value="description">Description</option><option value="script">Script</option><option value="recommendations">Edit tips</option></select>
+                                    <button class="small-button" type="button" data-ai-generate>Generate</button>
+                                </div>
+                                <div class="ai-result" data-ai-result hidden></div>
+                            </div>
+                        </aside>
+                    </div>
+                    <section class="timeline-card">
+                        <div class="timeline-heading"><div><h2>Timeline</h2><span data-timeline-count>0 clips · 0 audio tracks</span></div>
+                            <div><button class="small-button" type="button" data-split>✂ Split at playhead</button><button class="small-button" type="button" data-open-files="audio">＋ Add audio</button></div>
+                        </div>
+                        <div class="timeline-ruler"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+                        <div class="timeline-track" data-timeline><p class="timeline-empty">Upload video clips to build your timeline.</p></div>
+                        <div class="audio-track"><span class="track-label">♫ AUDIO</span><div class="audio-track-items" data-audio-list><span class="timeline-empty">Add an audio file to preview it.</span></div></div>
+                    </section>
+                </section>
+
+                <section class="view-panel" data-panel="photo" hidden>
+                    <div class="page-heading"><div><p class="eyebrow">IMAGE WORKSPACE</p><h1>AI Photo Editor</h1><p>Adjust your photo, add a title, and export a PNG or JPEG.</p></div>
+                        <button class="button button-subtle" type="button" data-open-files="image">＋ Add photo</button></div>
+                    <input class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" data-image-files>
+                    <div class="photo-layout">
+                        <section class="photo-stage-card"><div class="stage-toolbar"><span class="live-dot"></span>PHOTO PREVIEW <span class="stage-resolution">PNG / JPEG</span></div>
+                            <div class="photo-preview-wrap"><canvas class="photo-canvas" data-photo-canvas width="1200" height="800"></canvas><div class="photo-empty" data-photo-empty><span class="empty-play">▧</span><strong>Bring a photo to life</strong><small>Upload JPG, PNG, or WebP to begin editing.</small><button class="button button-primary" type="button" data-open-files="image">Choose photo</button></div></div>
+                        </section>
+                        <aside class="properties-card photo-controls"><div class="properties-heading"><h2>Image adjustments</h2></div>
+                            <label class="control-label" for="photo-filter">Filter</label>
+                            <select id="photo-filter" data-photo-filter><option value="none">Original</option><option value="warm">Warm</option><option value="mono">Monochrome</option><option value="fade">Soft fade</option><option value="vivid">Vivid</option><option value="blur">Soft blur</option></select>
+                            <div class="setting-row"><label for="photo-brightness">Brightness <span data-photo-brightness-value>100%</span></label><input id="photo-brightness" type="range" min="50" max="150" value="100" data-photo-brightness></div>
+                            <div class="setting-row"><label for="photo-contrast">Contrast <span data-photo-contrast-value>100%</span></label><input id="photo-contrast" type="range" min="50" max="150" value="100" data-photo-contrast></div>
+                            <div class="setting-row"><label for="photo-saturation">Saturation <span data-photo-saturation-value>100%</span></label><input id="photo-saturation" type="range" min="0" max="200" value="100" data-photo-saturation></div>
+                            <div class="setting-row"><label for="photo-title">Text overlay</label><input id="photo-title" type="text" maxlength="100" placeholder="Add a thumbnail title..." data-photo-title></div>
+                            <div class="transform-actions"><button class="small-button" type="button" data-photo-rotate>↻ Rotate</button><button class="small-button" type="button" data-photo-crop>▣ Center crop</button></div>
+                            <div class="transform-actions"><button class="button button-primary" type="button" data-photo-export>Download PNG</button><button class="small-button" type="button" data-photo-jpeg>Download JPEG</button></div>
+                            <button class="text-action" type="button" data-feature="background_removal">Background removal <span>Not connected</span></button>
+                        </aside>
+                    </div>
+                </section>
+
+                <section class="view-panel" data-panel="projects" hidden>
+                    <div class="page-heading"><div><p class="eyebrow">YOUR WORK, IN PROGRESS</p><h1>My Projects</h1><p>Saved edits are private to your account and ready to reopen.</p></div><button class="button button-primary" type="button" data-new-project>＋ New project</button></div>
+                    <div class="projects-grid" data-project-list><div class="projects-empty"><span>▣</span><h2>Your next project starts here</h2><p>Save a project from the editor, and it will be waiting here when you return.</p><button class="button button-subtle" type="button" data-start-editing>Open video editor</button></div></div>
+                </section>
+
+                <div class="export-modal" data-export-modal hidden role="dialog" aria-modal="true" aria-labelledby="export-title">
+                    <div class="export-dialog"><button class="modal-close" type="button" data-close-export aria-label="Close">×</button><p class="eyebrow">FINISH YOUR EDIT</p><h2 id="export-title">Export video</h2>
+                        <p>Your timeline will be rendered in real time by this browser. Supported output formats depend on your browser.</p>
+                        <label for="export-quality">Output quality</label><select id="export-quality" data-export-quality><option value="high">High · 1080p canvas</option><option value="standard">Standard · 720p canvas</option></select>
+                        <button class="button button-primary export-start" type="button" data-export-start>Render &amp; download</button>
+                        <p class="export-progress" data-export-progress role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    {% include "_navigation.html" %}
+</body>
+</html>
+

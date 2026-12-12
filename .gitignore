@@ -1,0 +1,107 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+uploads/*
+!uploads/.gitkeep
+
+*.db
+*.db-journal
+*.sqlite3
+*.bak
+
+# vs code settings
+.vscode/
+
+# temporary test files
+test_app.py
+
+.env
+*.db
+__pycache__/
+
+# Android Gradle generated files
+android/.gradle/
+android/build/
+**/.gradle/
+**/build/
+
+# Meu Tube private credentials
+.meutube_secret_key
+.env.*
+!.env.example
+*.pem
+*.p12
+service-account*.json
+# Backup files
+*.bak
+*.backup
+*.backup-*
+*.before-*
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets
+.env
+.meutube_secret_key
+
+# Local environment files and environment backups
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.env.backup*
+environment-backup*/
+**/environment-backup*/
+
+# Private credentials and signing material
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+key.properties
+service-account*.json
+*credentials*.json
+
+# Local databases and generated test artifacts
+*.sqlite
+*.sqlite3
+.coverage
+htmlcov/
+*.log
+*.tmp
+*.temp
+
+# Local source snapshots and recovery archives
+app.py.backup*
+app.py.*backup*
+app_backup.py
+app_before_*.py
+*_before_*.py
+*.backup*
+*.before-*
+*_backup*.css
+*_backup*.js
+*_backup*.html
+*_backup*.txt
+backup_*/
+backup-*/
+**/backup_*/
+**/backup-*/
+*_backup_*/
+**/*_backup_*/
+*_backup*.zip
+/*.zip
+
+# Non-template scratch files must not be included by Flask deployments
+templates/import os.txt
+templates/powershell.txt
+.env
+.env.*
+!.env.example

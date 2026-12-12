@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review Policies - Meu Play</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='legal.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body class="legal-body">
+    <header class="legal-topbar">
+        <a class="legal-brand" href="{{ url_for('home') }}">
+            <span class="legal-brand-mark" aria-hidden="true"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span>
+            <span>Meu Play</span>
+        </a>
+        <form method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="legal-top-link" type="submit">Sign out</button>
+        </form>
+    </header>
+
+    <main class="legal-card accept-card">
+        <div class="legal-icon" aria-hidden="true">📋</div>
+        <p class="legal-eyebrow">Required to continue</p>
+        <h1>Review our updated policies</h1>
+        <p class="legal-card-text">Meu Play has updated its policy version. Please review the Terms and Conditions and Privacy Policy. Your acceptance is linked to your account and recorded with the policy version and time.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="legal-message" role="alert">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form class="accept-form" method="post" action="{{ url_for('accept_terms') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="policy_version" value="{{ policy_version }}">
+            <label class="accept-check" for="acceptTerms">
+                <input id="acceptTerms" name="accept_terms" value="yes" type="checkbox" required>
+                <span>I have read and agree to the <a class="legal-link" href="{{ url_for('terms_conditions') }}" target="_blank" rel="noopener noreferrer">Terms and Conditions</a> and <a class="legal-link" href="{{ url_for('privacy_policy') }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+            </label>
+            <button class="accept-button" type="submit">Accept &amp; Continue</button>
+        </form>
+
+        <p class="legal-version">Policy version {{ policy_version }} · If you do not agree, sign out and do not use account features.</p>
+    </main>
+
+    {% include "_navigation.html" %}
+</body>
+</html>
+

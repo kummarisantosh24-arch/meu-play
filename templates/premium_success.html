@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100b18">
+    <title>Premium active · Meu Play</title>
+    <style>
+        body { display:grid; min-height:100vh; place-items:center; margin:0; padding:24px; background:#0d0a12; color:#fff; font-family:system-ui,sans-serif; }
+        main { width:min(520px,100%); padding:32px; border:1px solid #c9a753; border-radius:20px; background:linear-gradient(145deg,#241a32,#15111a); text-align:center; }
+        .crown { color:#f5cc72; font-size:48px; }
+        h1 { color:#f5cc72; }
+        p { color:#d5cfe0; line-height:1.6; overflow-wrap:anywhere; }
+        a { display:inline-block; margin:8px; padding:11px 16px; border-radius:10px; background:#e4bd5e; color:#211707; font-weight:800; text-decoration:none; }
+        a.secondary { border:1px solid #77648e; background:transparent; color:#fff; }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+<main>
+    <div class="crown" aria-hidden="true">♛</div>
+    <h1>Premium is active</h1>
+    <p>Your {{ plans.get(payment["plan_id"], {}).get("name", "Premium") }} membership payment is verified and captured.</p>
+    <p>Paid ₹{{ "%.2f"|format(payment["amount_paise"] / 100) }} · Expires {{ payment["expires_at"][:10] }}</p>
+    <p>Payment reference: {{ payment_id }}</p>
+    <a href="{{ url_for('profile') }}">Go to Profile</a>
+    <a class="secondary" href="{{ url_for('premium') }}">Renew membership</a>
+</main>
+</body>
+</html>
+

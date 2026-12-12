@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Community Guidelines for Meu Play creators and viewers.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ canonical_base_url }}/community-guidelines">
+    <title>Community Guidelines - Meu Play</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='legal.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body class="legal-body">
+    <header class="legal-topbar">
+        <a class="legal-brand" href="{{ url_for('home') }}">
+            <span class="legal-brand-mark" aria-hidden="true"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span>
+            <span>Meu Play</span>
+        </a>
+        <a class="legal-top-link" href="{{ url_for('profile', tab='settings') }}#settings">Settings</a>
+    </header>
+
+    <main class="legal-main">
+        <section class="legal-hero">
+            <div class="legal-icon" aria-hidden="true">🤝</div>
+            <p class="legal-eyebrow">Safety and respect</p>
+            <h1>Community Guidelines</h1>
+            <p>Meu Play is for sharing videos and connecting with creators. These guidelines apply to videos, comments, profiles, and other interactions on the platform.</p>
+        </section>
+
+        <div class="legal-content">
+            <section class="legal-card">
+                <h2><span aria-hidden="true">💬</span> Treat people with respect</h2>
+                <p>Respect viewers, creators, and people shown in content. Bullying, targeted harassment, threats, and hate speech are not allowed. Do not publish content intended to humiliate, intimidate, or encourage harm toward someone.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">🛡️</span> Keep content appropriate and safe</h2>
+                <p>Do not upload sexually explicit or otherwise inappropriate content, graphic violence, instructions or encouragement for harmful acts, or content that puts people at risk. Do not use Meu Play to promote scams, spam, or deliberately misleading information.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">👤</span> Be authentic</h2>
+                <p>Do not impersonate another person, creator, organization, or Meu Play. Do not use misleading profile details or content to make others believe you are someone else.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">©️</span> Respect creative rights</h2>
+                <p>Only upload videos, music, images, and other material that you created or have permission to use. Respect copyright, privacy, publicity, and other intellectual-property rights. Do not upload content without permission or a valid legal basis.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">🚩</span> Report a concern</h2>
+                <p>To report a video, open its watch page and use the “Report this video” control. Include an accurate reason and any relevant details. The current interface does not provide a report control on individual comments; for a comment concern, contact <strong class="legal-link">[MODERATION CONTACT EMAIL]</strong> and include the video link and comment details.</p>
+                <p>Reports are recorded for review. A report does not guarantee removal or a particular response time. Please do not submit false or abusive reports.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">⚖️</span> Moderation and enforcement</h2>
+                <p>Meu Play may review reported or uploaded content and may remove or restrict content that violates these guidelines or applicable law. Depending on the situation, actions may include disabling a video, limiting account features, or suspending an account.</p>
+                <p>When Google Cloud moderation services are configured, uploaded videos and thumbnails may be screened for explicit content. Automated checks can be imperfect and do not replace all human review. Meu Play does not promise that every violation will be detected or every report acted on.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2><span aria-hidden="true">📘</span> Related policies</h2>
+                <p>Using Meu Play also means following the <a class="legal-link" href="{{ url_for('terms_conditions') }}">Terms and Conditions</a>. Learn how the application handles information in the <a class="legal-link" href="{{ url_for('privacy_policy') }}">Privacy Policy</a>.</p>
+            </section>
+        </div>
+        <p class="legal-version">Policy version {{ policy_version }}</p>
+    </main>
+
+    {% include "_navigation.html" %}
+</body>
+</html>
+

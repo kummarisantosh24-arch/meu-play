@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{ canonical_base_url }}/mini-videos">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Meu Play">
+  <meta property="og:title" content="Mini Videos - Meu Play">
+  <meta property="og:url" content="{{ canonical_base_url }}/mini-videos">
+  <title>Mini Videos - Meu Play</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='animation.css') }}">
+  <script defer src="{{ url_for('static', filename='video_upload_picker.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='animations.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body class="meu-mini-body">
+  {% include "_navigation.html" %}
+  <div class="meu-mini-app">
+
+    <header class="meu-mini-header">
+      <div class="meu-brand-wrap">
+        <div class="meu-brand-mark"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></div>
+        <div class="meu-brand-name">Meu <span>Play</span></div>
+      </div>
+
+      <div class="meu-search-shell">
+        <span class="meu-search-icon">⌕</span>
+        <input id="miniVideoSearch" class="meu-mini-search" type="search" value="{{ request.args.get('q', '') }}" placeholder="Search mini videos..." aria-label="Search mini videos">
+        <button id="miniVoiceSearch" class="meu-mic-btn" type="button" aria-label="Voice search">🎤</button>
+      </div>
+
+      <div class="meu-header-tools">
+        <button type="button" class="meu-notify-btn" aria-label="Notifications unavailable" title="Notifications are not available yet" disabled>
+          <span>🔔</span>
+          <em>0</em>
+        </button>
+        <details class="meu-settings-menu">
+          <summary aria-label="More options" title="More options">⋮</summary>
+          <div class="meu-settings-panel">
+            <strong>Voice-controlled scrolling</strong>
+            <p>Say “next video”, “scroll up”, “play video”, or “pause video”.</p>
+            <div class="voice-scroll-control">
+              <button id="voiceScrollToggle" class="voice-scroll-button is-off" type="button" aria-pressed="false" aria-label="Turn on voice controlled scrolling">
+                <span class="voice-scroll-wave voice-scroll-wave-one" aria-hidden="true"></span>
+                <span class="voice-scroll-wave voice-scroll-wave-two" aria-hidden="true"></span>
+                <span class="voice-scroll-letter" aria-hidden="true">S</span>
+                <span class="voice-scroll-mic" aria-hidden="true">⌁</span>
+              </button>
+              <span id="voiceScrollStatus" class="voice-scroll-status" role="status" aria-live="polite">Voice Control Off</span>
+            </div>
+          </div>
+        </details>
+        <div class="meu-user-menu">
+          <button id="meuProfileToggle" type="button" class="meu-user-pill" aria-label="Open profile menu" aria-expanded="false">
+            <span class="meu-user-avatar">M</span>
+          </button>
+          <div id="meuProfileMenu" class="meu-profile-menu">
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('profile', tab='downloads', _anchor='downloads') }}">Downloads</a>
+            <a href="{{ url_for('profile', tab='settings', _anchor='settings') }}">Settings</a>
+            {% if session.get('user_id') %}
+              <form method="post" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit">Sign out</button>
+              </form>
+            {% else %}
+              <a href="{{ url_for('login') }}">Sign in</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="meu-flash-bar" aria-live="polite">
+          {% for message in messages %}
+            <span>{{ message }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% if session.get('user_id') %}
+      <form class="mini-upload" action="{{ url_for('upload_mini_videos') }}"
+            method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <h2>Upload mini videos</h2>
+        <label for="mini-title">Title</label>
+        <input id="mini-title" name="title" maxlength="200" required>
+        <label for="mini-description">Description (optional)</label>
+        <textarea id="mini-description" name="description" maxlength="5000"></textarea>
+        <label for="mini-files">Video files (up to {{ max_video_batch_size }})</label>
+        <button type="button" data-open-video-picker aria-controls="mini-files">
+          Browse files or available media sources
+        </button>
+        <input id="mini-files" class="video-picker-input" name="video"
+               type="file" multiple required data-video-picker
+               data-max-files="{{ max_video_batch_size }}"
+               accept="video/*,.mp4,.webm,.ogg,.mov">
+        <p class="mini-upload-help" data-video-picker-status role="status" aria-live="polite">
+          Sources depend on your device and browser. Each video is reviewed before publishing.
+        </p>
+        <button type="submit">Upload mini videos</button>
+      </form>
+    {% else %}
+      <p class="mini-upload-signin"><a href="{{ url_for('login') }}">Sign in</a> to upload mini videos.</p>
+    {% endif %}
+
+    {% if videos %}
+      <main class="meu-feed" id="miniVideoFeed">
+        {% for video in videos %}
+          {% set video_src = url_for('serve_video', filename=video['filename']) if video['filename'] else '' %}
+
+          <article class="mini-video-card" data-title="{{ video['title']|lower }} {{ (video['hashtags'] or '')|lower }} {{ (video['song_name'] or '')|lower }}" data-video-id="{{ video['id'] }}">
+            <div class="mini-video-shell">
+              {% if video_src %}
+                <video class="mini-video-player" muted playsinline preload="metadata" loop src="{{ video_src }}"
+                       {% if video['thumbnail'] %}poster="{{ url_for('serve_video', filename=video['thumbnail']) }}"{% endif %}></video>
+              {% else %}
+                <video class="mini-video-player" muted playsinline preload="metadata" loop></video>
+              {% endif %}
+
+              <div class="mini-video-overlay"></div>
+
+              <div class="mini-video-side-actions">
+                <form method="post" action="{{ url_for('toggle_video_like', video_id=video['id']) }}">
+                  <input type="hidden" name="return_to" value="mini">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <button type="submit" class="mini-action-btn like-btn {% if video['liked'] %}is-liked{% endif %}" aria-label="Like video">
+                    <span>❤</span>
+                    <small>{{ video['like_count'] }}</small>
+                  </button>
+                </form>
+
+                <button type="button" class="mini-action-btn dislike-btn" aria-label="Dislike is not available yet" title="Dislike is not available yet" disabled>
+                  <span>👎</span>
+                  <small>Unavailable</small>
+                </button>
+
+                <button type="button" class="mini-action-btn comment-btn" aria-label="Open comments">
+                  <span>💬</span>
+                  <small>{{ video['comment_count'] }}</small>
+                </button>
+
+                <button type="button" class="mini-action-btn share-btn" data-share-title="{{ video['title'] }}" data-share-url="{{ url_for('watch', video_id=video['id']) }}" aria-label="Share video">
+                  <span>↗</span>
+                  <small>Share</small>
+                </button>
+
+                <button type="button" class="mini-action-btn more-btn" aria-label="More options">
+                  <span>⋯</span>
+                  <small>More</small>
+                </button>
+
+                <button type="button" class="mini-action-btn sound-btn" aria-label="Sound toggle">
+                  <span>🔊</span>
+                  <small>Sound</small>
+                </button>
+              </div>
+
+              <div class="mini-video-info">
+                <div class="mini-user-row">
+                  <div class="mini-avatar">{{ video['creator_name'][:1]|upper if video['creator_name'] else 'M' }}</div>
+                  <div class="mini-user-meta">
+                    <span class="mini-username">@{{ video['creator_name'] or 'Meu Play' }}</span>
+                    <button type="button" class="mini-subscribe-btn" disabled title="Subscriptions are not available yet">Subscribe</button>
+                  </div>
+                </div>
+
+                <div class="mini-video-text">
+                  <h3>{{ video['title'] }}</h3>
+                  {% if video['description'] %}<p>{{ video['description'] }}</p>{% endif %}
+                  {% if video['hashtags'] %}<div class="mini-hashtags">{{ video['hashtags'] }}</div>{% endif %}
+                  <div class="mini-sound">♫ {{ video['song_name'] or 'Original sound' }}</div>
+                </div>
+              </div>
+
+              <div class="mini-more-menu" aria-hidden="true">
+                <form method="post" action="{{ url_for('report_video', video_id=video['id']) }}">
+                  <input type="hidden" name="return_to" value="mini">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <input type="hidden" name="reason" value="other">
+                  <button type="submit">Report</button>
+                </form>
+                <form method="post" action="{{ url_for('toggle_video_save', video_id=video['id']) }}">
+                  <input type="hidden" name="return_to" value="mini">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <button type="submit">{{ 'Remove from saved' if video['saved'] else 'Save' }}</button>
+                </form>
+                <a href="{{ url_for('download_video', video_id=video['id']) }}">Download</a>
+              </div>
+
+              <div class="mini-view-badge">{{ video['view_count'] }} views</div>
+              <div class="mini-dots-menu" aria-label="Video menu">⋮</div>
+            </div>
+
+            <div class="mini-comments-panel" aria-live="polite">
+              <div class="mini-comments-header">Comments</div>
+              <ul class="mini-comment-list">
+                {% for comment in comments_by_video.get(video['id'], []) %}
+                  <li><strong>{{ comment['display_name'] }}</strong> {{ comment['comment'] }}</li>
+                {% else %}
+                  <li>Be the first to comment.</li>
+                {% endfor %}
+              </ul>
+              <form class="mini-comment-form" method="post" action="{{ url_for('add_video_comment', video_id=video['id']) }}">
+                <input type="hidden" name="return_to" value="mini">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="text" name="comment" maxlength="1000" placeholder="Write a comment..." required>
+                <button type="submit">Post</button>
+              </form>
+            </div>
+            {% if current_user_id is not none and video['owner_id'] == current_user_id %}
+              <details class="mini-edit-details">
+                <summary>Edit video details</summary>
+                <form method="post" action="{{ url_for('update_mini_video_metadata', video_id=video['id']) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <label>Song name
+                    <input name="song_name" maxlength="120" value="{{ video['song_name'] }}" placeholder="Song or audio name">
+                  </label>
+                  <label>Description (up to 100 words)
+                    <textarea name="description" maxlength="5000">{{ video['description'] }}</textarea>
+                  </label>
+                  <label>Hashtags (up to 5)
+                    <input name="hashtags" maxlength="200" value="{{ video['hashtags'] }}" placeholder="#tag1 #tag2">
+                  </label>
+                  <button type="submit">Save details</button>
+                </form>
+              </details>
+            {% endif %}
+            <details class="mini-clip-details">
+              <summary>Create a clip</summary>
+              <label>Start time (seconds)
+                <input type="number" min="0" step="0.1" value="0" data-clip-start>
+              </label>
+              <label>End time (seconds)
+                <input type="number" min="0" step="0.1" data-clip-end>
+              </label>
+              <button type="button" data-clip-create>Create clip</button>
+              <a data-clip-download hidden download="meu-play-clip.webm">Download clip</a>
+              <p data-clip-status role="status" aria-live="polite"></p>
+            </details>
+          </article>
+        {% endfor %}
+      </main>
+    {% else %}
+      <main class="meu-feed empty-feed">
+        <div class="mini-empty-state">
+          <h2>No mini videos yet</h2>
+          <p>Upload your first short-form video to start the feed.</p>
+          <a href="{{ url_for('upload') }}" class="mini-empty-link">Upload video</a>
+        </div>
+      </main>
+    {% endif %}
+
+  </div>
+</body>
+</html>
+

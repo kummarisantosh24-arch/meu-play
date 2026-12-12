@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="studio">
+    <h1>Meu Play Studio</h1>
+    <p>Edit your video before publishing.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Video title</label>
+        <input type="text" name="title" maxlength="150"
+               value="{{ video.title if video else '' }}" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="5">{{ video.description if video else '' }}</textarea>
+
+        <label>Thumbnail</label>
+        <input type="file" name="thumbnail" accept="image/*">
+
+        <label>Category</label>
+        <select name="category">
+            {% for item in ['Education','Gaming','Music','Sports','Entertainment','Technology','Other'] %}
+            <option value="{{ item }}" {% if video and video.category == item %}selected{% endif %}>{{ item }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Tags (comma separated)</label>
+        <input type="text" name="tags" value="{{ video.tags if video else '' }}">
+
+        <label>Visibility</label>
+        <select name="visibility">
+            {% for item in ['Public','Private','Unlisted'] %}
+            <option value="{{ item }}" {% if video and video.visibility == item %}selected{% endif %}>{{ item }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Audience</label>
+        <select name="audience">
+            <option value="not_for_kids">Not made for kids</option>
+            <option value="made_for_kids">Made for kids</option>
+        </select>
+
+        <label>Subtitles (.srt or .vtt)</label>
+        <input type="file" name="subtitles" accept=".srt,.vtt">
+
+        <button type="submit">Save video details</button>
+    </form>
+</div>
+
+<style>
+.studio { max-width: 750px; margin: 30px auto; padding: 25px;
+background: #181818; color: white; border-radius: 15px; }
+.studio input,.studio textarea,.studio select {
+width:100%; box-sizing:border-box; padding:13px; margin:8px 0 18px;
+background:#292929;color:white;border:1px solid #555;border-radius:8px;
+}
+.studio label {display:block;font-weight:bold;}
+.studio button {background:#e62117;color:white;border:0;padding:14px 25px;
+border-radius:8px;cursor:pointer;font-weight:bold;}
+</style>
+{% endblock %}

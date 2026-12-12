@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090711">
+
+    <title>Meu Play Premium</title>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --gold: #f5cc72;
+            --purple: #a77cff;
+            --ink: #0b0911;
+            --panel: #171321;
+            --muted: #b7afc7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 48px 18px 110px;
+            background:
+                radial-gradient(ellipse at 50% 0, #3a245b 0, transparent 47%),
+                radial-gradient(ellipse at 100% 70%, #251630 0, transparent 38%),
+                var(--ink);
+            color: #fbf8ff;
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .page {
+            width: min(1120px, 100%);
+            margin: auto;
+        }
+
+        .back-link {
+            color: var(--muted);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        .hero {
+            max-width: 720px;
+            margin: 35px auto 42px;
+            text-align: center;
+        }
+
+        .crown {
+            display: grid;
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 15px;
+            place-items: center;
+            border: 1px solid #e8c66c88;
+            border-radius: 24px;
+            background: linear-gradient(145deg, #332544, #191322);
+            color: var(--gold);
+            font-size: 42px;
+            box-shadow: 0 0 45px #a77cff2e;
+        }
+
+        .hero h1 {
+            margin: 0;
+            background: linear-gradient(100deg, #fff4d1, var(--gold) 48%, #c7a6ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-size: clamp(36px, 6vw, 58px);
+            letter-spacing: -.045em;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .test-note,
+        .message {
+            max-width: 720px;
+            margin: 0 auto 22px;
+            padding: 13px 16px;
+            border: 1px solid #886735;
+            border-radius: 12px;
+            background: #261e18;
+            color: #ffe3a2;
+        }
+
+        .message[hidden] {
+            display: none;
+        }
+
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 18px;
+        }
+
+        .plan {
+            position: relative;
+            display: flex;
+            min-height: 345px;
+            flex-direction: column;
+            padding: 25px;
+            overflow: hidden;
+            border: 1px solid #393244;
+            border-radius: 22px;
+            background: linear-gradient(155deg, #1d1928, #121019 72%);
+            transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+        }
+
+        .plan:hover {
+            transform: translateY(-7px);
+            border-color: var(--purple);
+            box-shadow: 0 18px 55px #0007, 0 0 24px #a77cff20;
+        }
+
+        .plan.featured {
+            border-color: #dbb557;
+            background:
+                radial-gradient(ellipse at 100% 0, #6c4a922e, transparent 45%),
+                linear-gradient(155deg, #282035, #17121e 72%);
+            box-shadow: 0 0 36px #dfb14a16;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 9px;
+            border-radius: 999px;
+            background: linear-gradient(100deg, #f8d77f, #dba743);
+            color: #24180a;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .07em;
+        }
+
+        .plan h2 {
+            margin: 5px 0 2px;
+            font-size: 21px;
+        }
+
+        .duration {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .price {
+            margin: 23px 0 4px;
+            color: var(--gold);
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -.04em;
+        }
+
+        .per-month {
+            color: #e5ccff;
+            font-weight: 700;
+        }
+
+        .regular {
+            margin-top: 11px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .saving {
+            margin-top: 6px;
+            color: #83e0b3;
+            font-weight: 700;
+        }
+
+        .benefit {
+            margin: 19px 0 22px;
+            color: #e3deea;
+            line-height: 1.6;
+        }
+
+        .choose {
+            width: 100%;
+            min-height: 48px;
+            margin-top: auto;
+            border: 1px solid #8e75b2;
+            border-radius: 12px;
+            background: #332544;
+            color: #fff;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .choose:hover {
+            transform: translateY(-2px);
+            background: #49345f;
+        }
+
+        .featured .choose {
+            border-color: var(--gold);
+            background: linear-gradient(100deg, #eac45f, #c58f44);
+            color: #251707;
+        }
+
+        .choose:focus-visible,
+        .checkout:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+        }
+
+        .checkout-panel {
+            display: none;
+            max-width: 640px;
+            margin: 26px auto 0;
+            padding: 22px;
+            border: 1px solid #80683c;
+            border-radius: 18px;
+            background: #1d1925;
+        }
+
+        .checkout-panel.visible {
+            display: block;
+            animation: appear .2s ease-out;
+        }
+
+        .checkout-panel h2 {
+            margin-top: 0;
+            color: var(--gold);
+        }
+
+        .checkout-panel p {
+            color: var(--muted);
+        }
+
+        .checkout {
+            min-height: 48px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 11px;
+            background: linear-gradient(100deg, #eac45f, #c58f44);
+            color: #251707;
+            font: inherit;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .checkout:disabled {
+            cursor: not-allowed;
+            opacity: .55;
+        }
+
+        .trust {
+            margin: 27px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .plans {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+                margin: auto;
+            }
+
+            .plan {
+                min-height: 0;
+            }
+
+            .hero {
+                margin: 30px auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+        
+.payment-qr {
+    text-align: center;
+    background: #181818;
+    color: white;
+    padding: 30px 15px;
+    margin: 30px auto;
+    max-width: 420px;
+    border: 1px solid #ff3030;
+    border-radius: 20px;
+}
+
+.payment-qr h2 {
+    color: #ff3030;
+}
+
+.premium-qr-image {
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border: 5px solid white;
+    border-radius: 10px;
+}
+
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+
+<body>
+
+<main
+    class="page"
+    id="premium-config"
+    data-csrf-token="{{ csrf_token }}"
+    data-checkout-enabled="{{ 'true' if checkout_enabled else 'false' }}"
+    data-create-order-url="{{ url_for('create_premium_order') }}"
+    data-verify-payment-url="{{ url_for('verify_premium_payment') }}"
+    data-login-url="{{ url_for('login') }}"
+>
+
+    <a class="back-link" href="{{ url_for('profile') }}">
+        ← Back to Profile
+    </a>
+
+    <header class="hero">
+
+        <div class="crown" aria-hidden="true">♛</div>
+
+        <h1>Meu Play Premium</h1>
+
+        <p>
+            Watch without interruptions. Choose a plan and enjoy
+            an advertisement-free Meu Play experience.
+        </p>
+
+        {% if premium_status.active %}
+        <p class="per-month">
+            Premium active · {{ premium_status.remaining_days }}
+            day{{ "" if premium_status.remaining_days == 1 else "s" }}
+            remaining
+        </p>
+        {% endif %}
+
+    </header>
+
+    {% if test_mode %}
+    <div class="test-note" role="status">
+        Razorpay test mode is enabled. No real payment will be taken.
+    </div>
+    {% endif %}
+
+    {% if not checkout_enabled %}
+    <div class="message" role="status">
+        Checkout is not configured. Set a Razorpay test Key ID
+        and Key Secret on the server to enable subscriptions.
+    </div>
+    {% endif %}
+
+    <div class="message" id="checkout-message" role="alert" hidden></div>
+
+    <section class="plans" aria-label="Premium subscription plans">
+
+        {% for plan_id, plan in plans.items() %}
+
+        <article
+            class="plan{% if plan_id == 'three_months' %} featured{% endif %}"
+            data-plan="{{ plan_id }}"
+            data-plan-name="{{ plan.name }}"
+            data-price="{{ plan.amount_paise // 100 }}"
+        >
+
+            {% if plan_id == "three_months" %}
+            <span class="badge">SPECIAL DISCOUNT</span>
+            {% endif %}
+
+            <h2>{{ plan.name }}</h2>
+
+            <span class="duration">
+                {{ plan.duration_days }} days of Premium
+            </span>
+
+            <div class="price">
+                ₹{{ plan.amount_paise // 100 }}
+            </div>
+
+            {% if plan_id == "three_months" %}
+            <div class="per-month">₹33.67 per month</div>
+            <div class="regular">Regular equivalent price: ₹147</div>
+            <div class="saving">You save ₹46</div>
+            {% endif %}
+
+            <p class="benefit">
+                ♛ Ad-free experience across Meu Play.
+            </p>
+
+            <button
+                class="choose"
+                type="button"
+                data-select-plan="{{ plan_id }}"
+            >
+                Select {{ plan.name }}
+            </button>
+
+        </article>
+
+        {% endfor %}
+
+    </section>
+
+    <section class="checkout-panel" id="checkout-panel" aria-live="polite">
+
+        <h2>Confirm your plan</h2>
+
+        <p id="selected-plan">
+            Select a plan to continue.
+        </p>
+
+        <button
+            class="checkout"
+            id="checkout-button"
+            type="button"
+            {% if not checkout_enabled %}disabled{% endif %}
+        >
+            Subscribe Now
+        </button>
+
+    </section>
+
+    <p class="trust">
+        Your membership starts only after the server verifies
+        the Razorpay payment and confirms it was captured.
+    </p>
+
+</main>
+
+
+{% if checkout_enabled %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+{% endif %}
+
+<script>
+
+
+(() => {
+    "use strict";
+
+    const config = document.getElementById("premium-config");
+
+    if (!config) {
+        console.error("Premium configuration not found.");
+        return;
+    }
+
+    const csrfToken = config.dataset.csrfToken;
+    const checkoutEnabled =
+        config.dataset.checkoutEnabled === "true";
+
+    const createOrderUrl = config.dataset.createOrderUrl;
+    const verifyPaymentUrl = config.dataset.verifyPaymentUrl;
+    const loginUrl = config.dataset.loginUrl;
+
+    const message = document.getElementById("checkout-message");
+    const panel = document.getElementById("checkout-panel");
+    const selection = document.getElementById("selected-plan");
+    const checkoutButton = document.getElementById("checkout-button");
+
+    let selectedPlan = null;
+
+    function showMessage(text) {
+        message.textContent = text;
+        message.hidden = false;
+
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+    // Select subscription plan
+    document.querySelectorAll("[data-select-plan]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            selectedPlan = button.dataset.selectPlan;
+
+            const card = document.querySelector(
+                `[data-plan="${selectedPlan}"]`
+            );
+
+            if (!card) {
+                showMessage("Selected plan not found.");
+                return;
+            }
+
+            selection.textContent =
+                card.dataset.planName + " plan · ₹" +
+                card.dataset.price;
+
+            panel.classList.add("visible");
+            message.hidden = true;
+
+            panel.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+    });
+
+    // Razorpay checkout
+    checkoutButton.addEventListener("click", async () => {
+
+        if (!selectedPlan || !checkoutEnabled) {
+            return;
+        }
+
+        if (typeof window.Razorpay !== "function") {
+            showMessage("Razorpay could not load. Check your internet.");
+            return;
+        }
+
+        checkoutButton.disabled = true;
+        message.hidden = true;
+
+        let localOrder;
+
+        try {
+
+            const response = await fetch(createOrderUrl, {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
+
+                body: JSON.stringify({
+                    plan_id: selectedPlan
+                })
+            });
+
+            localOrder = await response.json();
+
+            if (!response.ok) {
+
+                if (response.status === 401) {
+                    window.location.href = loginUrl;
+                    return;
+                }
+
+                throw new Error(
+                    localOrder.error ||
+                    "Could not create payment order."
+                );
+            }
+
+        } catch (error) {
+
+            showMessage(error.message || "Checkout failed.");
+            checkoutButton.disabled = false;
+            return;
+        }
+
+        const options = {
+
+            key: localOrder.key_id,
+            amount: localOrder.amount,
+            currency: localOrder.currency,
+
+            name: "Meu Play Premium",
+
+            description:
+                localOrder.plan_name + " · ad-free membership",
+
+            order_id: localOrder.order_id,
+
+            theme: {
+                color: "#d9b458"
+            },
+
+            handler: async function(paymentResult) {
+
+                try {
+
+                    const response = await fetch(verifyPaymentUrl, {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": csrfToken
+                        },
+
+                        body: JSON.stringify({
+
+                            local_order_id:
+                                localOrder.local_order_id,
+
+                            razorpay_payment_id:
+                                paymentResult.razorpay_payment_id,
+
+                            razorpay_signature:
+                                paymentResult.razorpay_signature
+
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok || !result.success) {
+
+                        throw new Error(
+                            result.error ||
+                            "Payment verification failed."
+                        );
+                    }
+
+                    if (!result.redirect_url) {
+                        throw new Error("Payment verified but redirect URL is missing.");
+                    }
+
+                    window.location.assign(result.redirect_url);
+
+                } catch (error) {
+
+                    showMessage(
+                        error.message ||
+                        "Payment verification failed."
+                    );
+
+                    checkoutButton.disabled = false;
+                }
+            },
+
+            modal: {
+                ondismiss: function() {
+                    checkoutButton.disabled = false;
+                }
+            }
+        };
+
+        try {
+
+            const checkout = new window.Razorpay(options);
+
+            checkout.on("payment.failed", function(event) {
+
+                const reason =
+                    event.error && event.error.description;
+
+                showMessage(
+                    reason
+                        ? "Payment failed: " + reason
+                        : "Payment failed. Premium was not activated."
+                );
+
+                checkoutButton.disabled = false;
+            });
+
+            checkout.open();
+
+        } catch (error) {
+
+            showMessage(
+                error.message || "Could not open Razorpay."
+            );
+
+            checkoutButton.disabled = false;
+        }
+
+    });
+
+})();
+
+</script>
+
+    
+<!-- MEU PLAY PREMIUM PACKAGES -->
+<section class="premium-packages">
+    <h2>❤️ Meu Play Premium</h2>
+    <p class="subtitle">Choose Your Best Entertainment Plan</p>
+
+    <div class="packages-container">
+
+        <!-- PACKAGE 1 -->
+        <div class="package-card">
+            <h3>Monthly Plan</h3>
+            <h1>₹49</h1>
+            <p>For 1 Month</p>
+            <ul>
+                <li>✔ Premium Features</li>
+                <li>✔ Unlimited Entertainment</li>
+                <li>✔ Enjoy Meu Play</li>
+            </ul>
+            <button onclick="selectPlan('Monthly Plan', 49)">
+                Get Started
+            </button>
+        </div>
+
+        <!-- PACKAGE 2 -->
+        <div class="package-card popular">
+            <span class="offer">POPULAR PLAN</span>
+            <h3>2 Months Plan</h3>
+            <h1>₹99</h1>
+            <p>For 2 Months</p>
+            <ul>
+                <li>✔ Premium Features</li>
+                <li>✔ Unlimited Entertainment</li>
+                <li>✔ Better Value</li>
+            </ul>
+            <button onclick="selectPlan('2 Months Plan', 99)">
+                Get Started
+            </button>
+        </div>
+
+        <!-- PACKAGE 3 -->
+        <div class="package-card ad-free">
+            <span class="offer">SPECIAL DISCOUNT</span>
+            <h3>Ads-Free Plan</h3>
+            <h1>₹101</h1>
+            <p>One-time price</p>
+            <ul>
+                <li>✔ Completely Ads-Free Experience</li>
+                <li>✔ Watch Without Advertisements</li>
+                <li>✔ Enjoy Uninterrupted Entertainment</li>
+            </ul>
+            <button onclick="selectPlan('Ads-Free Plan', 101)">
+                Go Ads-Free
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<style>
+.premium-packages {
+    padding: 35px 15px;
+    text-align: center;
+    color: white;
+    background: #101010;
+    border-radius: 15px;
+}
+
+.premium-packages h2 {
+    color: #ff3333;
+    font-size: 28px;
+}
+
+.subtitle {
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.packages-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.package-card {
+    position: relative;
+    background: #202020;
+    border: 1px solid #444;
+    border-radius: 15px;
+    padding: 25px 18px;
+    width: 250px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.package-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff3333;
+}
+
+.package-card h1 {
+    color: #ff3333;
+    font-size: 38px;
+}
+
+.package-card p {
+    color: #ccc;
+}
+
+.package-card ul {
+    list-style: none;
+    padding: 0;
+    line-height: 2.2;
+    text-align: left;
+    font-size: 14px;
+}
+
+.package-card button {
+    background: #ff2525;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.package-card button:hover {
+    background: #d90000;
+}
+
+.popular {
+    border: 2px solid gold;
+}
+
+.ad-free {
+    border: 2px solid #00d68f;
+}
+
+.offer {
+    display: inline-block;
+    color: gold;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+</style>
+
+<script>
+function selectPlan(plan, price) {
+    alert(
+        "You selected " + plan +
+        "\nAmount: ₹" + price
+    );
+}
+</script>
+
+
+</section>
+
+{% include "_navigation.html" %}
+</body>
+</html>
+

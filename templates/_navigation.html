@@ -1,0 +1,63 @@
+﻿<link rel="stylesheet"
+      href="{{ url_for('static', filename='meu_motion.css') }}?v=6">
+
+{% include "_ad_slot.html" %}
+
+<nav class="meu-app-nav" aria-label="Main navigation">
+
+    <a href="{{ url_for('home') }}"
+       class="{% if request.endpoint in ('home', 'homepage') %}is-active{% endif %}">
+        <svg class="meu-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"
+                  fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Home</span>
+    </a>
+
+    <a href="{{ url_for('mini_videos') }}"
+       class="{% if request.endpoint == 'mini_videos' %}is-active{% endif %}">
+        <svg class="meu-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"
+                  fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="m10 8 6 4-6 4z" fill="currentColor"/>
+        </svg>
+        <span>Mini Video</span>
+    </a>
+
+    <a href="{{ url_for('upload') }}"
+       class="meu-nav-create {% if request.endpoint in ('upload', 'create', 'create_video') %}is-active{% endif %}"
+       aria-label="Create content">
+        <svg class="meu-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v16M4 12h16"
+                  fill="none" stroke="currentColor"
+                  stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>Create</span>
+    </a>
+
+    <a href="{{ url_for('subscriptions') }}"
+       class="{% if request.endpoint == 'subscriptions' %}is-active{% endif %}">
+        <svg class="meu-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 8 4 4 5-7 5 7 4-4-2 12H5L3 8z"
+                  fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linejoin="round"/>
+        </svg>
+        <span>Subscriptions</span>
+    </a>
+
+    <a href="{{ url_for('profile') }}"
+       class="{% if request.endpoint == 'profile' %}is-active{% endif %}">
+        <svg class="meu-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"
+                    fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"
+                  fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round"/>
+        </svg>
+        <span>You</span>
+    </a>
+
+</nav>
+
+<script src="{{ url_for('static', filename='meu_motion.js') }}?v=4" defer></script>

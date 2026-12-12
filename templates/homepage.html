@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a0d">
+    {% if google_site_verification %}
+    <meta name="google-site-verification" content="{{ google_site_verification }}">
+    {% endif %}
+    <title>Meu Play – Watch, Share and Discover Videos</title>
+    <meta name="description" content="Watch, share and discover videos on Meu Play. Explore trending uploads, creators, music, gaming and educational content.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ canonical_base_url }}/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Meu Play">
+    <meta property="og:title" content="Meu Play – Watch, Share and Discover Videos">
+    <meta property="og:description" content="Watch, share and discover videos on Meu Play.">
+    <meta property="og:url" content="{{ canonical_base_url }}/">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Meu Play – Watch, Share and Discover Videos">
+    <meta name="twitter:description" content="Watch, share and discover videos on Meu Play.">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='animation.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='home.css') }}?v=5">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body class="home-page">
+    {% macro video_card(video) %}
+        <article class="home-video-card" id="video-{{ video['id'] }}"
+                 data-video-card
+                 data-search="{{ (video['title'] ~ ' ' ~ video['description'] ~ ' ' ~ (video['uploader'] or ''))|lower }}"
+                 data-categories="{{ video['categories']|join(' ') }}">
+            <div class="home-thumb">
+                <a class="home-thumb-link"
+                   href="{{ url_for('watch', video_id=video['id']) }}"
+                   aria-label="Watch {{ video['title'] }}">
+                    <span class="home-thumb-art" aria-hidden="true">
+                        <span class="home-thumb-mark">S</span>
+                    </span>
+                    <video class="home-thumb-preview"
+                           src="{{ url_for('serve_video', filename=video['filename']) }}"
+                           {% if video['thumbnail'] %}poster="{{ url_for('serve_video', filename=video['thumbnail']) }}"{% endif %}
+                           preload="none" muted playsinline
+                           aria-hidden="true" tabindex="-1"></video>
+                    <span class="home-thumb-play" aria-hidden="true">▶</span>
+                    <span class="home-duration" data-duration>--:--</span>
+                    {% if video['resume_duration'] > 0 and video['resume_seconds'] > 0 %}
+                        <progress class="home-watch-progress"
+                                  max="{{ video['resume_duration'] }}"
+                                  value="{{ video['resume_seconds'] }}"
+                                  aria-label="Saved playback progress"></progress>
+                    {% endif %}
+                </a>
+                <details class="home-video-menu">
+                    <summary aria-label="More actions for {{ video['title'] }}"
+                             title="More actions">⋮</summary>
+                    <div class="home-video-menu-panel">
+                        <form method="post"
+                              action="{{ url_for('toggle_video_like', video_id=video['id']) }}">
+                            <input type="hidden" name="csrf_token"
+                                   value="{{ csrf_token }}">
+                            <input type="hidden" name="return_to" value="home">
+                            <button type="submit">
+                                {{ 'Unlike' if video['liked'] else 'Like' }}
+                                · {{ video['like_count'] }}
+                            </button>
+                        </form>
+                        <form method="post"
+                              action="{{ url_for('toggle_video_save', video_id=video['id']) }}">
+                            <input type="hidden" name="csrf_token"
+                                   value="{{ csrf_token }}">
+                            <input type="hidden" name="return_to" value="home">
+                            <button type="submit">
+                                {{ 'Remove from Watch Later' if video['saved'] else 'Save to Watch Later' }}
+                            </button>
+                        </form>
+                        <a href="{{ url_for('download_video', video_id=video['id']) }}">
+                            Download
+                        </a>
+                        <button type="button" class="home-share-button"
+                                data-share-url="{{ url_for('watch', video_id=video['id']) }}"
+                                data-share-title="{{ video['title'] }}">
+                            Share
+                        </button>
+                        <details class="home-report-menu">
+                            <summary>Report</summary>
+                            <form method="post"
+                                  action="{{ url_for('report_video', video_id=video['id']) }}">
+                                <input type="hidden" name="csrf_token"
+                                       value="{{ csrf_token }}">
+                                <input type="hidden" name="return_to" value="home">
+                                <label>
+                                    Reason
+                                    <select name="reason" required>
+                                        <option value="spam">Spam</option>
+                                        <option value="harmful">Harmful content</option>
+                                        <option value="copyright">Copyright</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    Details (optional)
+                                    <textarea name="details" maxlength="1000"
+                                              rows="2"></textarea>
+                                </label>
+                                <button type="submit">Submit report</button>
+                            </form>
+                        </details>
+                    </div>
+                </details>
+            </div>
+            <div class="home-video-details">
+                <a class="home-video-title"
+                   href="{{ url_for('watch', video_id=video['id']) }}">
+                    {{ video['title'] }}
+                </a>
+                <p class="home-video-creator">
+                    {{ video['uploader'] or 'Meu Play creator' }}
+                </p>
+                <p class="home-video-meta">
+                    {{ "{:,}".format(video['view_count']) }}
+                    {{ 'view' if video['view_count'] == 1 else 'views' }}
+                    <span aria-hidden="true">·</span>
+                    {{ video['created_at'][:10] if video['created_at'] else 'Recently' }}
+                </p>
+            </div>
+        </article>
+    {% endmacro %}
+
+    <header class="home-topbar">
+        <a class="home-brand" href="{{ url_for('home') }}"
+           aria-label="Meu Play home">
+            <svg class="home-brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+                <defs>
+                    <linearGradient id="home-logo-gradient" x1="0" y1="0"
+                                    x2="1" y2="1">
+                        <stop offset="0" stop-color="#ff0033"/>
+                        <stop offset="1" stop-color="#b00024"/>
+                    </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="44" height="44" rx="14"
+                      fill="url(#home-logo-gradient)"/>
+                <path d="M13 35V16h6l5 8 5-8h6v19h-6V25l-5 7-5-7v10z"
+                      fill="#fff"/>
+                <circle cx="35" cy="14" r="8" fill="#fff"/>
+                <path d="M33 11l6 3-6 3z" fill="#e82d43"/>
+            </svg>
+            <span>MEU <b>PLAY</b></span>
+            <small class="home-brand-tag">SK VIDEOS</small>
+        </a>
+
+        <button class="home-mobile-menu" type="button" id="homeSidebarToggle"
+                aria-controls="homeSidebar" aria-expanded="false"
+                aria-label="Open navigation">☰</button>
+
+        <form class="home-search" action="{{ url_for('home') }}" method="get"
+              role="search">
+            <label class="sr-only" for="homeSearchInput">Search videos</label>
+            <input id="homeSearchInput" type="search" name="q"
+                   value="{{ q }}" maxlength="120"
+                   placeholder="Search videos, creators and topics">
+            {% if category %}
+                <input type="hidden" name="category" value="{{ category }}">
+            {% endif %}
+            {% if collection %}
+                <input type="hidden" name="collection" value="{{ collection }}">
+            {% endif %}
+            <input type="hidden" name="sort" value="{{ sort }}">
+            <input type="hidden" name="period" value="{{ period }}">
+            <button type="submit" class="home-search-submit"
+                    aria-label="Search">⌕</button>
+            <button type="button" class="home-voice-search"
+                    id="homeVoiceSearch" aria-label="Search by voice"
+                    title="Search by voice">🎙</button>
+            <span class="home-search-note">
+                Search matches titles, descriptions and creator names; AI search is not connected.
+            </span>
+        </form>
+
+        <div class="home-top-actions">
+            <a class="home-create-button" href="{{ url_for('upload') }}"
+               aria-label="Create" title="Create">
+                <svg class="home-create-icon" viewBox="0 0 24 24"
+                     aria-hidden="true" focusable="false">
+                    <path d="M12 5v14M5 12h14"
+                          fill="none" stroke="currentColor"
+                          stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span class="home-create-label">Create</span>
+            </a>
+            <button class="home-notifications" type="button" disabled
+                    title="Notifications are not available yet"
+                    aria-label="Notifications are not available yet">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+            </button>
+            <a class="home-avatar"
+               href="{{ url_for('profile') if session.get('user_id') else url_for('login') }}"
+               aria-label="{{ 'Open profile' if session.get('user_id') else 'Sign in' }}">
+                {{ (user_username or 'M')[0]|upper }}
+            </a>
+        </div>
+    </header>
+
+    <div class="home-layout">
+        <aside class="home-sidebar" id="homeSidebar">
+            <nav aria-label="Main navigation">
+                <strong class="home-nav-heading">Main</strong>
+                <a class="home-nav-link is-active" href="{{ url_for('home') }}"><span>⌂</span> Home</a>
+                <a class="home-nav-link" href="{{ url_for('mini_videos') }}"><span>▣</span> Mini Video</a>
+                <a class="home-nav-link" href="{{ url_for('subscriptions') }}"><span>▤</span> Subscriptions</a>
+                <a class="home-nav-link" href="{{ url_for('home', collection='history') }}#videos"><span>◷</span> History</a>
+                <a class="home-nav-link" href="{{ url_for('profile', tab='downloads') }}#downloads"><span>▤</span> Your Videos</a>
+                <a class="home-nav-link" href="{{ url_for('watch_later') }}"><span>◴</span> Watch Later</a>
+                <a class="home-nav-link" href="{{ url_for('home', collection='liked') }}#videos"><span>♡</span> Liked Videos</a>
+                <a class="home-nav-link" href="{{ url_for('downloads') }}"><span>⇩</span> Downloads</a>
+
+                <div class="home-nav-divider"></div>
+                <strong class="home-nav-heading">Explore</strong>
+                <a class="home-nav-link" href="{{ url_for('home', sort='views') }}#videos"><span>↗</span> Trending</a>
+                <a class="home-nav-link" href="{{ url_for('home', category='music') }}#videos"><span>♫</span> Music</a>
+                <a class="home-nav-link" href="{{ url_for('home', category='gaming') }}#videos"><span>♟</span> Gaming</a>
+                <a class="home-nav-link" href="{{ url_for('home', category='movies') }}#videos"><span>▻</span> Movies</a>
+                <a class="home-nav-link" href="{{ url_for('home', category='education') }}#videos"><span>▥</span> Learning</a>
+                <a class="home-nav-link" href="{{ url_for('home', category='sports') }}#videos"><span>◉</span> Sports</a>
+                <a class="home-nav-link" href="{{ url_for('home', category='news') }}#videos"><span>▤</span> News</a>
+
+                <div class="home-nav-divider"></div>
+                <strong class="home-nav-heading">Your content</strong>
+                <a class="home-nav-link" href="{{ url_for('profile') }}"><span>◉</span> My Channel</a>
+                <a class="home-nav-link" href="{{ url_for('creator_studio') }}"><span>▣</span> Creator Studio</a>
+                <a class="home-nav-link" href="{{ url_for('upload') }}"><span>＋</span> Upload video</a>
+
+                <div class="home-nav-divider"></div>
+                <strong class="home-nav-heading">More from Meu Play</strong>
+                <a class="home-nav-link" href="{{ url_for('premium') }}"><span>✦</span> Meu Play Premium</a>
+                <div class="home-nav-divider"></div>
+                <a class="home-nav-link" href="{{ url_for('settings') }}"><span>⚙</span> Settings</a>
+                <a class="home-nav-link" href="{{ url_for('community_guidelines') }}"><span>ⓘ</span> Help &amp; guidelines</a>
+                <a class="home-nav-link" href="{{ url_for('privacy_policy') }}"><span>▣</span> Privacy</a>
+                <a class="home-nav-link" href="{{ url_for('terms_conditions') }}"><span>▤</span> Terms</a>
+            </nav>
+            <div class="home-sidebar-note">
+                <span class="home-sidebar-logo">S</span>
+                <p>Discover, watch and share with the Meu Play community.</p>
+                <span>© 2026 Meu Play · SK VIDEOS</span>
+            </div>
+        </aside>
+
+        <main class="home-main">
+            <section class="home-welcome">
+                <div>
+                    <span class="home-eyebrow">YOUR VIDEO UNIVERSE</span>
+                    <h1>Find something <span>worth watching.</span></h1>
+                    <p>Fresh uploads, community favorites and new creators—all in one place.</p>
+                    <a href="#videos" class="home-primary-link">Explore videos <span>→</span></a>
+                </div>
+                <div class="home-welcome-art" aria-hidden="true">
+                    <span class="home-orbit home-orbit-one"></span>
+                    <span class="home-orbit home-orbit-two"></span>
+                    <span class="home-play-symbol">▶</span>
+                    <span class="home-art-glow"></span>
+                </div>
+            </section>
+
+            <nav class="home-category-bar" aria-label="Browse categories">
+                {% for name, value in [
+                    ('All', ''),
+                    ('Music', 'music'),
+                    ('Gaming', 'gaming'),
+                    ('Movies', 'movies'),
+                    ('Technology', 'technology'),
+                    ('Education', 'education'),
+                    ('Comedy', 'comedy'),
+                    ('Sports', 'sports'),
+                    ('News', 'news')
+                ] %}
+                    <a class="home-category-chip{% if category == value %} is-selected{% endif %}"
+                       href="{{ url_for(
+                           'home', category=value or None, q=q or None,
+                           collection=collection or None, sort=sort, period=period
+                       ) }}#videos">
+                        {{ name }}
+                    </a>
+                {% endfor %}
+                <a class="home-category-chip{% if sort == 'views' and not category %} is-selected{% endif %}"
+                   href="{{ url_for('home', q=q or None, sort='views', period=period) }}#videos">
+                    Trending
+                </a>
+            </nav>
+
+            <details class="home-advanced-filters"
+                     {% if sort != 'newest' or period != 'any' %}open{% endif %}>
+                <summary>Advanced search filters</summary>
+                <form action="{{ url_for('home') }}" method="get">
+                    {% if q %}
+                        <input type="hidden" name="q" value="{{ q }}">
+                    {% endif %}
+                    {% if category %}
+                        <input type="hidden" name="category" value="{{ category }}">
+                    {% endif %}
+                    {% if collection %}
+                        <input type="hidden" name="collection" value="{{ collection }}">
+                    {% endif %}
+                    <label>
+                        Sort by
+                        <select name="sort">
+                            <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option>
+                            <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>Oldest</option>
+                            <option value="views" {% if sort == 'views' %}selected{% endif %}>Most viewed</option>
+                            <option value="likes" {% if sort == 'likes' %}selected{% endif %}>Most liked</option>
+                        </select>
+                    </label>
+                    <label>
+                        Upload date
+                        <select name="period">
+                            <option value="any" {% if period == 'any' %}selected{% endif %}>Any time</option>
+                            <option value="today" {% if period == 'today' %}selected{% endif %}>Today</option>
+                            <option value="week" {% if period == 'week' %}selected{% endif %}>Last 7 days</option>
+                            <option value="month" {% if period == 'month' %}selected{% endif %}>Last 30 days</option>
+                        </select>
+                    </label>
+                    <button type="submit">Apply filters</button>
+                    {% if sort != 'newest' or period != 'any' %}
+                        <a href="{{ url_for(
+                            'home', q=q or None, category=category or None,
+                            collection=collection or None
+                        ) }}">Clear advanced filters</a>
+                    {% endif %}
+                </form>
+            </details>
+
+            {% if q or category or collection %}
+                <div class="home-filter-summary" role="status">
+                    {% if collection == 'liked' %}
+                        Your liked videos
+                    {% elif collection == 'history' %}
+                        Videos you have opened in this browser
+                    {% elif category %}
+                        {{ category|title }} videos matched by title or description
+                    {% else %}
+                        Search results for “{{ q }}”
+                    {% endif %}
+                    <a href="{{ url_for('home') }}">Clear filters</a>
+                </div>
+            {% endif %}
+
+            <section class="home-video-section" id="videos">
+                <div class="home-section-heading">
+                    <div>
+                        <span class="home-section-kicker">HANDPICKED FOR YOU</span>
+                        <h2 id="all-videos">
+                            {% if collection == 'liked' %}Liked Videos
+                            {% elif collection == 'history' %}Watch History
+                            {% elif q or category %}Search Results
+                            {% else %}Recommended For You{% endif %}
+                        </h2>
+                        <p>Latest community uploads. Recommendations are not AI-personalized.</p>
+                    </div>
+                    <span class="home-section-count">{{ videos|length }} videos</span>
+                </div>
+                {% if videos %}
+                    <div class="home-video-grid" data-home-video-grid>
+                        {% for video in videos %}
+                            {{ video_card(video) }}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="home-empty-state">
+                        <span aria-hidden="true">⌕</span>
+                        <h3>No videos found</h3>
+                        <p>Try a different search, category or collection.</p>
+                        <a href="{{ url_for('home') }}">Browse all uploads</a>
+                    </div>
+                {% endif %}
+            </section>
+
+            {% if not q and not collection %}
+                <section class="home-video-section">
+                    <div class="home-section-heading">
+                        <div>
+                            <span class="home-section-kicker">BUZZING IN THE COMMUNITY</span>
+                            <h2>Trending Videos <span class="home-heading-mark">📈</span></h2>
+                            <p>Sorted by real video views.</p>
+                        </div>
+                    </div>
+                    {% if trending_videos %}
+                        <div class="home-video-grid">
+                            {% for video in trending_videos %}
+                                {{ video_card(video) }}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="home-inline-empty">Trending videos will appear as the community watches.</p>
+                    {% endif %}
+                </section>
+
+                <section class="home-video-section" id="continue-watching">
+                    <div class="home-section-heading">
+                        <div>
+                            <span class="home-section-kicker">PICK UP WHERE YOU LEFT OFF</span>
+                            <h2>Continue Watching</h2>
+                            <p>Playback progress is saved for this browser or signed-in account.</p>
+                        </div>
+                        <a class="home-text-link"
+                           href="{{ url_for('home', collection='history') }}#videos">View history →</a>
+                    </div>
+                    {% if recent_videos %}
+                        <div class="home-video-grid">
+                            {% for video in recent_videos %}
+                                {{ video_card(video) }}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="home-inline-empty">Videos you open will show here for this browser session.</p>
+                    {% endif %}
+                </section>
+
+                <section class="home-video-section">
+                    <div class="home-section-heading">
+                        <div>
+                            <span class="home-section-kicker">COMMUNITY FAVORITES</span>
+                            <h2>Popular Videos</h2>
+                            <p>Ranked by real likes from Meu Play viewers.</p>
+                        </div>
+                    </div>
+                    {% if popular_videos %}
+                        <div class="home-video-grid">
+                            {% for video in popular_videos %}
+                                {{ video_card(video) }}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="home-inline-empty">Popular uploads will appear as viewers like videos.</p>
+                    {% endif %}
+                </section>
+
+                <section class="home-video-section">
+                    <div class="home-section-heading">
+                        <div>
+                            <span class="home-section-kicker">JUST ADDED</span>
+                            <h2>Latest Uploads</h2>
+                        </div>
+                        <a class="home-text-link" href="#videos">Browse all videos →</a>
+                    </div>
+                    {% if videos %}
+                        <div class="home-video-grid">
+                            {% for video in videos[:8] %}
+                                {{ video_card(video) }}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="home-inline-empty">New uploads will appear here.</p>
+                    {% endif %}
+                </section>
+
+                <section class="home-video-section" id="music">
+                    <div class="home-section-heading">
+                        <div>
+                            <span class="home-section-kicker">SOUND ON</span>
+                            <h2>Music &amp; Entertainment</h2>
+                            <p>Matched from words in video titles and descriptions.</p>
+                        </div>
+                        <a class="home-text-link"
+                           href="{{ url_for('home', category='music') }}#videos">Explore music →</a>
+                    </div>
+                    {% if music_videos %}
+                        <div class="home-video-grid">
+                            {% for video in music_videos %}
+                                {{ video_card(video) }}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="home-inline-empty">No music or entertainment uploads matched yet.</p>
+                    {% endif %}
+                </section>
+
+                <section class="home-video-section" id="gaming">
+                    <div class="home-section-heading">
+                        <div>
+                            <span class="home-section-kicker">LEVEL UP</span>
+                            <h2>Gaming Videos</h2>
+                            <p>Matched from words in video titles and descriptions.</p>
+                        </div>
+                        <a class="home-text-link"
+                           href="{{ url_for('home', category='gaming') }}#videos">Explore gaming →</a>
+                    </div>
+                    {% if gaming_videos %}
+                        <div class="home-video-grid">
+                            {% for video in gaming_videos %}
+                                {{ video_card(video) }}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="home-inline-empty">No gaming uploads matched yet.</p>
+                    {% endif %}
+                </section>
+
+                <section class="home-video-section" id="education">
+                    <div class="home-section-heading">
+                        <div>
+                            <span class="home-section-kicker">LEARN SOMETHING NEW</span>
+                            <h2>Educational Videos</h2>
+                            <p>Matched from words in video titles and descriptions.</p>
+                        </div>
+                        <a class="home-text-link"
+                           href="{{ url_for('home', category='education') }}#videos">Explore learning →</a>
+                    </div>
+                    {% if education_videos %}
+                        <div class="home-video-grid">
+                            {% for video in education_videos %}
+                                {{ video_card(video) }}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="home-inline-empty">No educational uploads matched yet.</p>
+                    {% endif %}
+                </section>
+
+                <section class="home-video-section home-feature-grid">
+                    <article class="home-feature-card" id="live">
+                        <span class="home-feature-icon">◉</span>
+                        <span class="home-section-kicker">LIVE</span>
+                        <h2>Live Streaming</h2>
+                        <p>Live streaming is not available in Meu Play yet.</p>
+                        <span class="home-status-pill">Not available yet</span>
+                    </article>
+                    <article class="home-feature-card home-ai-card">
+                        <span class="home-feature-icon">✧</span>
+                        <span class="home-section-kicker">AI RECOMMENDATIONS</span>
+                        <h2>Discover with AI</h2>
+                        <p>An AI recommendation service is not connected. Explore Trending and Popular for real community activity.</p>
+                        <a href="#videos" class="home-text-link">Browse community picks →</a>
+                    </article>
+                </section>
+
+                <section class="home-video-section home-feature-grid home-capabilities-grid"
+                         aria-label="Creator and discovery tools">
+                    <article class="home-feature-card">
+                        <span class="home-feature-icon">🎤</span>
+                        <span class="home-section-kicker">VOICE CONTROL</span>
+                        <h2>Scroll with your voice</h2>
+                        <p>Voice-controlled scrolling is available on Mini Videos. Turn it on there with the S button.</p>
+                        <a class="home-text-link"
+                           href="{{ url_for('mini_videos') }}">Open Mini Videos →</a>
+                    </article>
+                    <article class="home-feature-card home-ai-card">
+                        <span class="home-feature-icon">✧</span>
+                        <span class="home-section-kicker">AI CREATOR STUDIO</span>
+                        <h2>AI creation tools</h2>
+                        <p>AI generation is not connected. No AI-created titles, scripts or recommendations are shown.</p>
+                        <span class="home-status-pill">Not connected</span>
+                    </article>
+                    <article class="home-feature-card">
+                        <span class="home-feature-icon">▣</span>
+                        <span class="home-section-kicker">SMART CREATOR HUB</span>
+                        <h2>Draft your next idea</h2>
+                        <p>The existing Creator Studio offers a simple topic-to-draft helper. It is not AI-powered.</p>
+                        <a class="home-text-link"
+                           href="{{ url_for('creator_studio') }}">Open Creator Studio →</a>
+                    </article>
+                    <article class="home-feature-card home-ai-card">
+                        <span class="home-feature-icon">⌕</span>
+                        <span class="home-section-kicker">AI VIDEO SEARCH</span>
+                        <h2>Search that works today</h2>
+                        <p>AI search is not connected. Keyword search and browser voice search are available above.</p>
+                        <span class="home-status-pill">Keyword search active</span>
+                    </article>
+                </section>
+
+                <section class="home-creator-section" id="podcasts">
+                    <div class="home-creator-copy">
+                        <span class="home-section-kicker">FOR THE PEOPLE WHO CREATE</span>
+                        <h2>Your next idea starts here.</h2>
+                        <p>Upload through the existing review workflow, or try the simple Creator Studio draft helper. It does not use AI.</p>
+                        <div class="home-creator-actions">
+                            <a class="home-primary-link" href="{{ url_for('upload') }}">Upload a video <span>→</span></a>
+                            <a class="home-secondary-link" href="{{ url_for('creator_studio') }}">Open Creator Studio</a>
+                        </div>
+                    </div>
+                    <div class="home-coming-soon" id="playables">
+                        <span class="home-section-kicker">MORE TO EXPLORE</span>
+                        <h3>Podcasts &amp; Playables</h3>
+                        <p>These content experiences are not available yet. We’ll keep this space ready for future features.</p>
+                        <span class="home-status-pill">Coming soon</span>
+                    </div>
+                </section>
+            {% endif %}
+
+            <footer class="home-footer">
+                <span>© 2026 Meu Play</span>
+                <a href="{{ url_for('community_guidelines') }}">Community Guidelines</a>
+                <a href="{{ url_for('privacy_policy') }}">Privacy</a>
+                <a href="{{ url_for('terms_conditions') }}">Terms</a>
+            </footer>
+        </main>
+    </div>
+
+    <div class="home-toast" id="homeToast" role="status" aria-live="polite"></div>
+    {% include "_navigation.html" %}
+    <div id="meu-splash" aria-hidden="true">
+        <div class="meu-logo">MEU <span>PLAY</span></div>
+        <div class="meu-loader"></div>
+        <div class="meu-welcome">WELCOME TO YOUR VIDEO WORLD</div>
+    </div>
+    <script defer src="{{ url_for('static', filename='home.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='animations.js') }}"></script>
+</body>
+</html>
+

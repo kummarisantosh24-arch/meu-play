@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Play Earnings</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='wallet.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <strong><span class="site-logo-mark"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span> Meu Play Earnings</strong>
+    <a href="{{ url_for('wallet') }}">My Wallet</a>
+</div>
+
+<div class="container">
+    <h1>Creator Earnings 📊</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Video Sales</h3>
+            <div class="amount">₹{{ video_earnings }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Premium Memberships</h3>
+            <div class="amount">₹{{ premium_earnings }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Advertising</h3>
+            <div class="amount">₹{{ ad_earnings }}</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>How creators earn</h2>
+        <p>🔒 Paid video purchases</p>
+        <p>💎 Premium memberships</p>
+        <p>📺 Eligible advertising revenue</p>
+        <p>💰 Other eligible creator rewards</p>
+    </div>
+
+    <a class="btn" href="{{ url_for('wallet') }}">Back to Wallet</a>
+</div>
+
+{% include "_navigation.html" %}
+</body>
+</html>

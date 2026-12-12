@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Meu Play</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #141414;
+            color: #f5f5f5;
+            transition: background .2s, color .2s;
+        }
+
+        body.light {
+            background: #f5f5f7;
+            color: #171717;
+        }
+
+        body.light header,
+        body.light .profile-card,
+        body.light .content-card,
+        body.light .creator-studio,
+        body.light .settings-section {
+            background: #fff;
+            color: #171717;
+        }
+
+        body.light .muted,
+        body.light .preference-row p,
+        body.light .stat-box .label {
+            color: #666;
+        }
+
+        body.light .stat-box,
+        body.light .ad-campaign,
+        body.light .video-download-item,
+        body.light #aiResult {
+            background: #f0f0f2;
+        }
+
+        body.light .profile-password-form input,
+        body.light .ad-campaign-form input,
+        body.light .ad-campaign-form textarea,
+        body.light .ad-campaign-form select,
+        body.light .settings-section input,
+        body.light .settings-section select,
+        body.light .settings-section textarea {
+            background: #fff;
+            color: #171717;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 22px;
+            background: #222;
+            border-bottom: 1px solid #383838;
+        }
+
+        .logo {
+            color: #ff6b52;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .home-link {
+            background: #383838;
+            padding: 10px 14px;
+            border-radius: 8px;
+        }
+
+        main {
+            width: min(900px, 100%);
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background: #252525;
+            border-radius: 16px;
+        }
+
+        .avatar {
+            display: grid;
+            place-items: center;
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #ff5948;
+            font-size: 38px;
+        }
+
+        .profile-card h1 {
+            margin: 0 0 8px;
+        }
+
+        .muted {
+            color: #bcbcbc;
+            line-height: 1.5;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 22px 0;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 120px;
+            padding: 13px 10px;
+            border: 1px solid #444;
+            border-radius: 10px;
+            background: #252525;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            background: #ff5948;
+            border-color: #ff5948;
+        }
+
+        .content-card {
+            padding: 24px;
+            min-height: 210px;
+            background: #252525;
+            border-radius: 14px;
+        }
+
+        .content-card h2 {
+            margin-top: 0;
+        }
+
+        .profile-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 20px 0 12px;
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 140px;
+            background: #303030;
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .stat-box .label {
+            color: #c7c7c7;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .stat-box .value {
+            margin-top: 6px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .profile-password-form {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .profile-password-form input {
+            width: 100%;
+            padding: 12px 14px;
+            background: #1f1f1f;
+            border: 1px solid #555;
+            color: white;
+            border-radius: 10px;
+        }
+
+        .profile-password-form button {
+            width: fit-content;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            background: #ff5948;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .ad-campaign-form {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .ad-campaign-form input,
+        .ad-campaign-form textarea,
+        .ad-campaign-form select {
+            width: 100%;
+            padding: 12px 14px;
+            background: #1f1f1f;
+            border: 1px solid #555;
+            color: white;
+            border-radius: 10px;
+        }
+
+        .ad-campaign-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .ad-campaign-form button,
+        .ad-action-button {
+            width: fit-content;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            background: #ff5948;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .ad-campaign {
+            padding: 16px;
+            margin: 14px 0;
+            background: #303030;
+            border-radius: 10px;
+        }
+
+        .empty-state {
+            padding: 24px 8px;
+            text-align: center;
+            color: #c6c6c6;
+        }
+
+        .empty-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .clear-button {
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #383838;
+            color: white;
+            cursor: pointer;
+        }
+
+        .profile-section-nav,
+        .settings-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .profile-section-nav a,
+        .settings-actions button,
+        .settings-actions .home-link,
+        .settings-section button,
+        .settings-section .button {
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #ff5948;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .settings-section {
+            padding: 24px;
+            margin: 18px 0;
+            background: #252525;
+            border-radius: 14px;
+        }
+
+        .settings-section h2 {
+            margin-top: 0;
+        }
+
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            align-items: start;
+            gap: 18px;
+        }
+
+        .settings-category-nav {
+            position: sticky;
+            top: 90px;
+            display: grid;
+            gap: 4px;
+            padding: 8px;
+            border: 1px solid #303138;
+            border-radius: 12px;
+            background: #1d1e23;
+        }
+
+        .settings-category-nav a {
+            padding: 10px 12px;
+            border-radius: 9px;
+            color: inherit;
+            font-weight: 600;
+        }
+
+        .settings-category-nav a:hover,
+        .settings-category-nav a:focus-visible {
+            outline: none;
+            background: #34353d;
+        }
+
+        .settings-content {
+            min-width: 0;
+        }
+
+        .settings-category {
+            padding: 8px 0 18px;
+            border-bottom: 1px solid #7773;
+            scroll-margin-top: 90px;
+        }
+
+        .settings-category:last-child {
+            border-bottom: 0;
+        }
+
+        .settings-category h3 {
+            margin: 8px 0;
+        }
+
+        .preference-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid #7773;
+        }
+
+        .preference-row:last-child {
+            border-bottom: 0;
+        }
+
+        .preference-row p {
+            margin: 5px 0 0;
+            color: #bcbcbc;
+            font-size: 14px;
+        }
+
+        .settings-section input,
+        .settings-section select,
+        .settings-section textarea {
+            max-width: 55%;
+            padding: 10px;
+            border: 1px solid #7777;
+            border-radius: 8px;
+            background: #1f1f1f;
+            color: #f5f5f5;
+        }
+
+        .settings-section input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+
+        .settings-section button.secondary {
+            background: #7774;
+            color: inherit;
+        }
+
+        .settings-section button.danger {
+            background: #b3261e;
+            color: #fff;
+        }
+
+        #aiResult {
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 8px;
+            background: #1f1f1f;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            padding: 28px 15px;
+            text-align: center;
+            color: #999;
+        }
+
+        @media (max-width: 500px) {
+            header {
+                padding: 15px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .profile-card {
+                padding: 18px;
+                gap: 14px;
+            }
+
+            .avatar {
+                width: 65px;
+                height: 65px;
+                font-size: 30px;
+            }
+
+            .profile-card h1 {
+                font-size: 22px;
+            }
+
+            .content-card {
+                padding: 18px;
+            }
+
+            .settings-section {
+                padding: 18px;
+            }
+
+            .preference-row {
+                align-items: flex-start;
+            }
+
+            .preference-row input,
+            .preference-row select {
+                max-width: 48%;
+            }
+        }
+
+        body {
+            background: #0c0d10;
+            color: #f5f6fa;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            min-height: 72px;
+            padding: 12px max(22px, calc((100vw - 1440px) / 2));
+            background: #101114;
+            border-bottom: 1px solid #282a30;
+        }
+
+        .logo {
+            color: #f5f6fa;
+            font-size: 25px;
+            letter-spacing: -.7px;
+        }
+
+        .logo span {
+            color: #ff2638;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topbar-actions .home-link {
+            background: transparent;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-form button.home-link {
+            border: 0;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .dashboard-shell {
+            display: grid;
+            grid-template-columns: 252px minmax(0, 1fr);
+            gap: 18px;
+            width: min(1440px, 100%);
+            min-height: calc(100vh - 72px);
+            margin: 0 auto;
+            padding: 18px;
+        }
+
+        .profile-sidebar {
+            position: sticky;
+            top: 90px;
+            display: flex;
+            height: calc(100vh - 110px);
+            min-height: 560px;
+            flex-direction: column;
+            padding: 18px 12px;
+            border: 1px solid #24262b;
+            border-radius: 18px;
+            background: #17181c;
+        }
+
+        .sidebar-user {
+            padding: 10px 8px 20px;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 12px;
+            border: 3px solid #ff2638;
+            background: linear-gradient(145deg, #363943, #15161a);
+            color: #fff;
+            font-size: 42px;
+            font-weight: 800;
+        }
+
+        .sidebar-user h2 {
+            margin: 0 0 4px;
+            font-size: 18px;
+        }
+
+        .premium-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 6px;
+            padding: 3px 8px;
+            border: 1px solid #d5ad55;
+            border-radius: 999px;
+            background: linear-gradient(120deg, #34264d, #1d1828);
+            color: #ffe19a;
+            font-size: 11px;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+
+        .premium-profile-card {
+            border-color: #795b27;
+            background: linear-gradient(125deg, #211a2d, #17181c 68%, #302411);
+        }
+
+        .premium-profile-card a {
+            display: inline-flex;
+            margin-top: 8px;
+            padding: 9px 13px;
+            border: 1px solid #d5ad55;
+            border-radius: 9px;
+            color: #ffe19a;
+            font-weight: 700;
+        }
+
+        .sidebar-user .muted {
+            margin: 0;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .sidebar-links {
+            display: grid;
+            gap: 5px;
+        }
+
+        .sidebar-links a,
+        .sidebar-links button,
+        .sidebar-signout {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 46px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            color: #e7e8eb;
+            font: inherit;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .sidebar-links a:hover,
+        .sidebar-links button:hover,
+        .sidebar-links a[aria-current="page"],
+        .sidebar-links button[aria-selected="true"] {
+            background: linear-gradient(100deg, #f01e2d, #71131b);
+            color: #fff;
+        }
+
+        .sidebar-links button,
+        .mobile-section-nav button {
+            width: 100%;
+            border: 0;
+            background: transparent;
+        }
+
+        .profile-tabs {
+            display: flex;
+            gap: 8px;
+            margin: 0 0 14px;
+            padding: 6px;
+            border: 1px solid #24262b;
+            border-radius: 14px;
+            background: #17181c;
+        }
+
+        .profile-tabs button,
+        .mobile-section-nav button {
+            flex: 1;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            color: #e7e8eb;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .profile-tabs button[aria-selected="true"],
+        .mobile-section-nav button[aria-selected="true"] {
+            background: linear-gradient(100deg, #f01e2d, #71131b);
+            color: #fff;
+        }
+
+        .profile-tab-panel {
+                    display: block;
+        }
+
+        .profile-tab-panel[hidden] {
+            display: none;
+        }
+
+                .section-tab,
+                .section-tab:link,
+                .section-tab:visited {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-height: 44px;
+                    padding: 10px 12px;
+                    border: 0;
+                    border-radius: 10px;
+                    background: transparent;
+                    color: #e7e8eb;
+                    font: inherit;
+                    font-weight: 700;
+                    cursor: pointer;
+                    text-decoration: none;
+                }
+
+                .section-tab[aria-selected="true"],
+                .section-tab:hover {
+                    background: linear-gradient(100deg, #f01e2d, #71131b);
+                    color: #fff;
+                }
+
+                .sidebar-links .sidebar-secondary {
+            margin-top: 12px;
+            padding-top: 14px;
+            border-top: 1px solid #45464c;
+        }
+
+        .sidebar-signout {
+            justify-content: center;
+            margin-top: auto;
+            background: #2a2b30;
+        }
+
+        .dashboard-main {
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .brand-banner {
+            display: flex;
+            min-height: 138px;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 14px;
+            padding: 20px;
+            overflow: hidden;
+            border: 1px solid #692029;
+            border-radius: 18px;
+            background:
+                radial-gradient(ellipse at 18% 120%, #fb1629 0, transparent 48%),
+                repeating-linear-gradient(155deg, transparent 0 44px, #ff293522 45px 48px),
+                linear-gradient(110deg, #4a080f, #180c10 58%, #610d16);
+        }
+
+        .banner-mark {
+            color: #ff162b;
+            font-size: clamp(58px, 8vw, 94px);
+            font-weight: 900;
+            line-height: .9;
+            text-shadow: 0 8px 28px #0008;
+        }
+
+        .banner-copy strong {
+            display: block;
+            font-size: clamp(25px, 4vw, 42px);
+        }
+
+        .banner-copy strong span {
+            color: #ff2938;
+        }
+
+        .banner-copy small {
+            color: #eee;
+            font-size: 14px;
+        }
+
+        .profile-card,
+        .content-card,
+        .settings-section,
+        .creator-studio {
+            border: 1px solid #24262b;
+            background: #17181c;
+            box-shadow: 0 8px 24px #0002;
+        }
+
+        .profile-card {
+            min-height: 130px;
+            margin-bottom: 14px;
+            padding: 20px 24px;
+        }
+
+        .profile-card .avatar {
+            width: 70px;
+            height: 70px;
+            margin: 0;
+            border: 0;
+            background: linear-gradient(145deg, #ff3444, #73202a);
+            font-size: 27px;
+        }
+
+        .profile-card h1 {
+            font-size: 21px;
+        }
+
+        .dashboard-main .content-card,
+        .dashboard-main .settings-section,
+        .dashboard-main .creator-studio {
+            margin: 14px 0;
+        }
+
+        .profile-summary {
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: #22242a;
+        }
+
+        .creator-studio {
+            padding: 24px;
+            border-radius: 14px;
+        }
+
+        .creator-studio a {
+            display: inline-block;
+            padding: 10px 13px;
+            margin: 5px;
+            border: 1px solid #363840;
+            border-radius: 9px;
+        }
+
+        .creator-studio a:hover {
+            background: #272930;
+        }
+
+        .downloads-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .downloads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+            gap: 12px;
+        }
+
+        .download-tile {
+            min-width: 0;
+            padding: 8px;
+            border-radius: 12px;
+            background: #22242a;
+        }
+
+        .download-art {
+            display: grid;
+            min-height: 94px;
+            place-items: center;
+            margin-bottom: 9px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #f8a447, #853624);
+            color: #fff;
+            font-size: 28px;
+        }
+
+        .download-tile:nth-child(3n + 2) .download-art {
+            background: linear-gradient(135deg, #158bff, #121b54);
+        }
+
+        .download-tile:nth-child(3n) .download-art {
+            background: linear-gradient(135deg, #ac38ff, #291057);
+        }
+
+        .download-tile h3 {
+            margin: 0 0 8px;
+            overflow: hidden;
+            font-size: 14px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .download-tile .home-link {
+            display: inline-block;
+            padding: 7px 9px;
+            font-size: 12px;
+        }
+
+        .profile-section-nav {
+            display: none;
+        }
+
+        .mobile-section-nav {
+            display: none;
+        }
+
+        .legal-policy-heading {
+            margin-top: 30px;
+            color: #ff8296;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .13em;
+        }
+
+        .legal-policy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+            gap: 12px;
+            margin: 14px 0 24px;
+        }
+
+        .legal-policy-card {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: start;
+            gap: 12px;
+            min-height: 120px;
+            padding: 16px;
+            border: 1px solid #38303a;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #21171f, #191a20);
+            text-decoration: none;
+            transition: transform .18s ease, border-color .18s ease;
+        }
+
+        .legal-policy-card:hover {
+            transform: translateY(-2px);
+            border-color: #b62d59;
+        }
+
+        .legal-policy-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #ff3158, #a52277);
+            font-size: 20px;
+        }
+
+        .legal-policy-card strong {
+            display: block;
+            margin: 2px 0 6px;
+            color: #fff;
+        }
+
+        .legal-policy-card small {
+            display: block;
+            color: #b9b7c1;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        body.light .legal-policy-card {
+            border-color: #e4d7dd;
+            background: linear-gradient(145deg, #fff, #fff5f8);
+        }
+
+        body.light .legal-policy-card strong {
+            color: #241a20;
+        }
+
+        body.light .legal-policy-card small {
+            color: #655b62;
+        }
+
+        #profile,
+        #downloads,
+        #settings,
+        #saved-videos,
+        #security,
+        #paid-ads {
+            scroll-margin-top: 82px;
+        }
+
+        .meu-app-nav a {
+            font-size: 12px;
+        }
+
+        body.light {
+            background: #f3f4f6;
+            color: #17181c;
+        }
+
+        body.light .profile-sidebar,
+        body.light .profile-card,
+        body.light .content-card,
+        body.light .settings-section,
+        body.light .creator-studio {
+            border-color: #e2e3e7;
+            background: #fff;
+            color: #17181c;
+        }
+
+        body.light .sidebar-links a,
+        body.light .sidebar-links button {
+            color: #26272c;
+        }
+
+        body.light .sidebar-links a[aria-current="page"],
+        body.light .sidebar-links button[aria-selected="true"] {
+            color: #fff;
+        }
+
+        body.light .stat-box,
+        body.light .download-tile {
+            background: #f0f1f4;
+        }
+
+        body.light .settings-section input,
+        body.light .settings-section select,
+        body.light .settings-section textarea {
+            background: #fff;
+            color: #17181c;
+        }
+
+        @media (max-width: 760px) {
+            header {
+                min-height: 60px;
+            }
+
+            .settings-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .settings-category-nav {
+                position: sticky;
+                top: 68px;
+                z-index: 5;
+                display: flex;
+                overflow-x: auto;
+                background: #17181c;
+            }
+
+            .settings-category-nav a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .dashboard-shell {
+                display: block;
+                padding: 12px 12px 90px;
+            }
+
+            .profile-sidebar {
+                display: none;
+            }
+
+            .profile-tabs {
+                display: none;
+            }
+
+            .mobile-section-nav {
+                display: flex;
+                gap: 8px;
+                margin: 0 0 12px;
+                overflow-x: auto;
+            }
+
+            .brand-banner {
+                min-height: 116px;
+                gap: 12px;
+            }
+
+            .profile-card {
+                padding: 16px;
+            }
+        }
+
+        @media (min-width: 761px) {
+            body {
+                padding-bottom: 16px;
+            }
+
+            .meu-app-nav {
+                display: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="{{ url_for('home') }}">
+            <span class="site-logo-mark"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span> Meu <span>Play</span>
+        </a>
+        <div class="topbar-actions">
+            <a class="home-link" href="{{ url_for('home') }}" aria-label="Home">⌕</a>
+            {% if user %}
+                <form class="logout-form" method="post" action="{{ url_for('logout') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button class="home-link" type="submit">Sign out</button>
+                </form>
+            {% else %}
+                <a class="home-link" href="{{ url_for('login') }}">Sign in</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="dashboard-shell">
+    <aside class="profile-sidebar" aria-label="Profile navigation">
+        <div class="sidebar-user">
+            <div class="avatar" aria-hidden="true">{{ user.username[0]|upper if user and user.username else 'M' }}</div>
+            <h2>{{ user.username if user else 'Meu Play visitor' }}{% if user and premium_status.active %}<span class="premium-badge">♛ PREMIUM</span>{% endif %}</h2>
+            <p class="muted">{% if user %}{{ user.email }}{% else %}Explore Meu Play{% endif %}</p>
+        </div>
+        <nav class="sidebar-links" aria-label="Profile sections">
+            <a href="/profile">Profile</a>
+            <a href="/mini-videos">Mini Videos</a>
+            <a href="/upload">Upload Video</a>
+            <a href="#profile" class="section-tab" aria-selected="{{ 'true' if active_tab == 'profile' else 'false' }}"><span>👤</span> My Profile</a>
+            <a href="#downloads" class="section-tab" aria-selected="{{ 'true' if active_tab == 'downloads' else 'false' }}"><span>⬇️</span> Downloads</a>
+            <a href="#settings" class="section-tab" aria-selected="{{ 'true' if active_tab == 'settings' else 'false' }}"><span>⚙</span> Settings</a>
+            <div class="sidebar-secondary">
+                <a href="#saved-videos"><span>▣</span> Watch Later / Saved</a>
+                <a href="{{ url_for('create') }}"><span>✎</span> Creator Studio</a>
+                <a href="{{ url_for('profile', tab='settings') }}#settings-about"><span>ℹ️</span> Help &amp; policies</a>
+            </div>
+        </nav>
+        {% if user %}
+            <form class="logout-form" method="post" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="sidebar-signout" type="submit">⇥ Sign Out</button>
+            </form>
+        {% else %}
+            <a class="sidebar-signout" href="{{ url_for('login') }}">Sign In</a>
+        {% endif %}
+    </aside>
+
+    <main class="dashboard-main">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="margin-bottom:18px; padding:12px 14px; border-radius:10px; background:#fff3f2; color:#b33a2d;">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="brand-banner" aria-label="Meu Play">
+            <div class="banner-mark" aria-hidden="true"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></div>
+            <div class="banner-copy">
+                <strong>Meu <span>Play</span></strong>
+                <small>Watch · Download · Enjoy</small>
+            </div>
+        </section>
+
+        <section class="profile-card">
+            <div class="avatar" aria-hidden="true">{{ user.username[0]|upper if user and user.username else 'M' }}</div>
+            <div>
+                <h1>My Profile</h1>
+                <p class="muted">
+                    {% if user %}
+                        {{ user.username }}{% if premium_status.active %} <span class="premium-badge">♛ PREMIUM</span>{% endif %} · {{ user.email }}
+                    {% else %}
+                        You can browse this page without signing in.
+                    {% endif %}
+                </p>
+            </div>
+        </section>
+
+        <nav class="profile-tabs" aria-label="Profile sections">
+            <a href="#profile" class="section-tab" aria-selected="{{ 'true' if active_tab == 'profile' else 'false' }}">My Profile</a>
+            <a href="#downloads" class="section-tab" aria-selected="{{ 'true' if active_tab == 'downloads' else 'false' }}">Downloads</a>
+            <a href="#settings" class="section-tab" aria-selected="{{ 'true' if active_tab == 'settings' else 'false' }}">Settings</a>
+        </nav>
+        <nav class="mobile-section-nav" aria-label="Profile sections">
+            <a href="#profile" class="section-tab" aria-selected="{{ 'true' if active_tab == 'profile' else 'false' }}">Profile</a>
+            <a href="#downloads" class="section-tab" aria-selected="{{ 'true' if active_tab == 'downloads' else 'false' }}">Downloads</a>
+            <a href="#settings" class="section-tab" aria-selected="{{ 'true' if active_tab == 'settings' else 'false' }}">Settings</a>
+        </nav>
+
+        <section id="profile-panel" class="profile-tab-panel" role="region"
+                 {% if active_tab != 'profile' %}hidden{% endif %}>
+        <section class="content-card" id="profile">
+            <h2>Account overview</h2>
+            <div class="profile-summary">
+                <div class="stat-box">
+                    <div class="label">Videos</div>
+                    <div class="value">{{ uploaded_count }}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">Saved</div>
+                    <div class="value">{{ total_saved }}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">Likes</div>
+                    <div class="value">{{ total_likes }}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">Comments</div>
+                    <div class="value">{{ total_comments }}</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-card" id="security">
+            <h2>Security</h2>
+            <p class="muted">Change your profile password for a safer Meu Play account.</p>
+            <form class="profile-password-form" method="POST" action="{{ url_for('update_profile_password') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="password" name="current_password" placeholder="Current password" required>
+                <input type="password" name="new_password" placeholder="New password (min 8 chars)" minlength="8" required>
+                <input type="password" name="confirm_password" placeholder="Confirm new password" minlength="8" required>
+                <button type="submit">Update password</button>
+            </form>
+        </section>
+
+        <section class="content-card" id="paid-ads">
+            <h2>Paid advertising</h2>
+            <p class="muted">
+                Companies can request promotion for apps, products, medicines,
+                services, and other offers. Each campaign request costs
+                ₹49 INR or $5 USD (one-time). This is a request only: payment
+                is handled separately, campaigns are reviewed, and approved
+                requests are not automatically placed or shown as ads.
+                Medicine campaigns require additional review and may be
+                declined if they do not meet applicable requirements.
+            </p>
+
+            {% if user %}
+                <h3>Submit an ad campaign request</h3>
+                <form class="ad-campaign-form" method="post"
+                      action="{{ url_for('submit_ad_campaign') }}">
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token }}">
+                    <input name="campaign_name" maxlength="120"
+                           placeholder="Campaign name" required>
+                    <input name="advertiser_name" maxlength="120"
+                           placeholder="Company or advertiser name" required>
+                    <select name="category" required>
+                        <option value="">Choose an ad category</option>
+                        <option value="app">App or digital service</option>
+                        <option value="product">Product</option>
+                        <option value="medicine">Medicine</option>
+                        <option value="service">Service</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <textarea name="description" maxlength="3000"
+                              placeholder="Describe the ad and what you want to promote"
+                              required></textarea>
+                    <input name="destination_url" type="url" maxlength="2048"
+                           placeholder="Public website or app link (https://...)"
+                           required>
+                    <input name="contact_email" type="email" maxlength="254"
+                           value="{{ user.email }}" placeholder="Contact email"
+                           required>
+                    <select name="currency" required>
+                        <option value="INR">₹49 INR - one-time campaign fee</option>
+                        <option value="USD">$5 USD - one-time campaign fee</option>
+                    </select>
+                    <label>
+                        Requested start date (optional)
+                        <input name="desired_start_date" type="date">
+                    </label>
+                    <label>
+                        Requested end date (optional)
+                        <input name="desired_end_date" type="date">
+                    </label>
+                    <button type="submit">Submit campaign request</button>
+                </form>
+
+                <h3>Your campaign requests</h3>
+                {% if ad_campaigns %}
+                    {% for campaign in ad_campaigns %}
+                    <article class="ad-campaign">
+                        <h4>{{ campaign["campaign_name"] }}</h4>
+                        <p>{{ campaign["advertiser_name"] }} ·
+                           {{ campaign["category"]|title }}</p>
+                        <p>{{ campaign["description"] }}</p>
+                        <p>
+                            Fee: {% if campaign["currency"] == "INR" %}₹{% else %}${% endif %}{{ "%.2f"|format(campaign["amount_minor"] / 100) }}
+                            {{ campaign["currency"] }} ·
+                            Payment: {{ campaign["payment_status"]|title }} ·
+                            Review: {{ campaign["status"]|replace("_", " ")|title }}
+                        </p>
+                        <p>
+                            <a href="{{ campaign['destination_url'] }}"
+                               target="_blank" rel="noopener noreferrer">
+                                Campaign destination
+                            </a>
+                        </p>
+                        {% if campaign["desired_start_date"] or campaign["desired_end_date"] %}
+                        <p class="muted">
+                            Requested dates:
+                            {{ campaign["desired_start_date"] or "Not set" }}
+                            to {{ campaign["desired_end_date"] or "Not set" }}
+                        </p>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                {% else %}
+                    <p class="muted">You have not submitted any campaigns.</p>
+                {% endif %}
+            {% else %}
+                <p>
+                    <a class="home-link" href="{{ url_for('login') }}">
+                        Sign in to submit an ad campaign
+                    </a>
+                </p>
+            {% endif %}
+            {% if is_ad_reviewer %}
+                <p><a class="home-link" href="{{ url_for('ad_campaign_review') }}">
+                    Review ad campaign requests
+                </a></p>
+            {% endif %}
+        </section>
+
+        <div class="creator-studio">
+            <h2>💰 Creator Studio</h2>
+            <a href="{{ url_for('wallet') }}">My Wallet</a>
+            <a href="{{ url_for('earnings') }}">Creator Earnings</a>
+            <a href="{{ url_for('payments') }}">Payments</a>
+            <a href="{{ url_for('transactions') }}">Transactions</a>
+            <a href="{{ url_for('withdrawal') }}">Withdrawals</a>
+        </div>
+        </section>
+
+        <section id="downloads-panel" class="profile-tab-panel" role="region"
+                 {% if active_tab != 'downloads' %}hidden{% endif %}>
+              <section class="content-card premium-profile-card" id="premium-membership">
+                <h2>♛ Meu Play Premium</h2>
+                {% if premium_status.active %}
+                    <p>Your ad-free Premium membership is active.</p>
+                    <p class="muted">
+                        Expires {{ premium_status.expires_at.strftime("%d %b %Y") }}
+                        · {{ premium_status.remaining_days }}
+                        {{ "day" if premium_status.remaining_days == 1 else "days" }} remaining
+                    </p>
+                    <a href="{{ url_for('premium') }}">Renew or change plan</a>
+                {% else %}
+                    <p class="muted">Enjoy an ad-free experience with a Premium plan.</p>
+                    <a href="{{ url_for('premium') }}">Choose a Premium plan</a>
+                {% endif %}
+              </section>
+              <section class="content-card" id="downloads">
+    <div class="downloads-heading">
+        <h2>⬇️ Downloads</h2>
+        <a href="{{ url_for('home') }}" class="home-link">View videos ”º</a>
+    </div>
+
+    <p class="muted">
+        Download videos to your device, then save or upload them
+        to your preferred location.
+    </p>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;
+                margin:20px 0;">
+        <a href="https://drive.google.com/drive/my-drive"
+           target="_blank" rel="noopener noreferrer"
+           class="home-link">
+            ☁️ Open Google Drive
+        </a>
+    </div>
+
+    {% if videos %}
+        <div class="downloads-grid">
+        {% for video in videos %}
+        <div class="download-tile">
+            <div class="download-art" aria-hidden="true">▶</div>
+            <h3 title="{{ video['title'] }}">{{ video["title"] }}</h3>
+            <a class="home-link" href="{{ url_for('download_video', video_id=video['id']) }}">
+                ⬇️ Download
+            </a>
+        </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">⬇️</div>
+            <h3>No videos available</h3>
+            <p>Upload a video to Meu Play first.</p>
+        </div>
+    {% endif %}
+</section>
+
+<section class="content-card" id="saved-videos">
+    <h2>Saved Videos</h2>
+    <p class="muted">Videos you saved from their watch pages.</p>
+
+    {% if saved_videos %}
+        {% for video in saved_videos %}
+        <div class="video-download-item" style="padding:15px; margin:12px 0;
+                    background:#303030; border-radius:10px;">
+            <h3>
+                <a href="{{ url_for('watch', video_id=video['id']) }}">
+                    {{ video["title"] }}
+                </a>
+            </h3>
+            <a class="home-link"
+               href="{{ url_for('download_video',
+                                video_id=video['id']) }}">
+                Download
+            </a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <h3>No saved videos yet</h3>
+            <p>Use Save on a video's watch page to keep it here.</p>
+        </div>
+    {% endif %}
+</section>
+
+        </section>
+
+        <section id="settings-panel" class="profile-tab-panel" role="region"
+                 {% if active_tab != 'settings' %}hidden{% endif %}>
+<section class="settings-section" id="settings">
+    <h2>Settings</h2>
+    <p class="muted">Personalize your Meu Play experience. Theme and watch-history preferences are saved to your account when signed in.</p>
+
+    <div class="settings-layout">
+    <nav class="settings-category-nav" aria-label="Settings categories">
+        <a href="#settings-account">Account</a>
+        <a href="#settings-appearance">Appearance</a>
+        <a href="#settings-playback">Playback and downloads</a>
+        <a href="#settings-creator">Uploads and creator</a>
+        <a href="#settings-subscriptions">Subscriptions</a>
+        <a href="#settings-notifications">Notifications</a>
+        <a href="#settings-permissions">Permissions</a>
+        <a href="#settings-privacy">Privacy and history</a>
+        <a href="#settings-ai">Meu Play AI Studio</a>
+        <a href="#settings-about">About and policies</a>
+    </nav>
+
+    <div class="settings-content">
+    <section class="settings-category" id="settings-account">
+    <h3>Account</h3>
+    <div class="preference-row">
+        <div><strong>Account security</strong><p>Change your account password in the Profile section.</p></div>
+        <a class="home-link" href="{{ url_for('profile', tab='profile') }}#security">Open security</a>
+    </div>
+    </section>
+
+    <section class="settings-category" id="settings-appearance">
+    <h3>Appearance</h3>
+    <div class="preference-row">
+        <div><strong>Theme</strong><p>Choose your display style.</p></div>
+        <select id="theme">
+            <option value="system">System default</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+        </select>
+    </div>
+    <div class="preference-row">
+        <div><strong>Language</strong><p>English is currently the only fully supported interface language.</p></div>
+        <span>English</span>
+    </div>
+    </section>
+
+    <section class="settings-category" id="settings-playback">
+    <h3>Playback and downloads</h3>
+    <div class="preference-row">
+        <div><strong>Video quality</strong><p>Videos currently play at their uploaded quality. Adaptive quality selection is not available yet.</p></div>
+        <span>Original upload</span>
+    </div>
+    <div class="preference-row">
+        <div><strong>Download location</strong><p>Your browser controls where downloaded files are saved. Gallery and Google Drive connections are not configured.</p></div>
+        <span>Browser managed</span>
+    </div>
+    </section>
+
+    <section class="settings-category" id="settings-creator">
+    <h3>Uploads and creator</h3>
+    <div class="preference-row">
+        <div><strong>Creator Studio</strong><p>Edit projects and manage creator tools.</p></div>
+        <a class="home-link" href="{{ url_for('create') }}">Open Creator Studio</a>
+    </div>
+    <div class="preference-row">
+        <div><strong>Upload videos</strong><p>Upload videos for review and publication.</p></div>
+        <a class="home-link" href="{{ url_for('upload') }}">Open uploads</a>
+    </div>
+    </section>
+
+    <section class="settings-category" id="settings-subscriptions">
+    <h3>Subscriptions and membership</h3>
+    <div class="preference-row">
+        <div><strong>Meu Play Premium</strong><p>Review membership options and payment status.</p></div>
+        <a class="home-link" href="{{ url_for('premium') }}">Manage membership</a>
+    </div>
+    <p class="muted">Creator earnings and withdrawals are not available in this app.</p>
+    </section>
+
+    <section class="settings-category" id="settings-notifications">
+    <h3>Notifications</h3>
+    <div class="preference-row">
+        <div><strong>Notification delivery</strong><p>In-app and push notifications are not implemented yet.</p></div>
+        <span>Unavailable</span>
+    </div>
+    </section>
+
+    <section class="settings-category" id="settings-permissions">
+    <h3>Permissions</h3>
+    <div class="preference-row">
+        <div>
+            <strong>Microphone for voice search</strong>
+            <p>Allow microphone access only when you choose to use voice search. Your browser controls this permission.</p>
+        </div>
+        <button id="requestMicrophonePermission" type="button">Allow microphone</button>
+    </div>
+    <p id="permissionStatus" class="muted" aria-live="polite">Camera, microphone, and location access are allowed when needed and controlled by your browser.</p>
+    </section>
+
+    <section class="settings-category" id="settings-privacy">
+    <h3>Privacy and history</h3>
+    <div class="preference-row">
+        <div><strong>Save watch history</strong><p>When off, future watch events are not added to your history.</p></div>
+        <input type="checkbox" id="saveHistory">
+    </div>
+    <div class="preference-row">
+        <div><strong>Search history</strong><p>Search queries are not currently stored by Meu Play.</p></div>
+        <span>Not collected</span>
+    </div>
+    <div class="settings-actions">
+        <button class="secondary" id="clearSettings" type="button">Reset preferences</button>
+        <button class="secondary" id="clearWatchHistory" type="button">Clear watch history</button>
+    </div>
+    <p class="muted">Resetting preferences does not delete history. Clear watch history removes existing watch records for this browser or signed-in account.</p>
+    </section>
+
+    <section class="settings-category" id="settings-ai">
+    <h3>Meu Play AI Studio</h3>
+    <p class="muted">These starter tools use simple browser-side rules, not a connected AI model.</p>
+    <label for="topic">Video topic or idea</label>
+    <textarea id="topic" rows="3" style="display:block;max-width:100%;width:100%;margin:10px 0" placeholder="Example: Funny Telugu college moments"></textarea>
+    <div class="settings-actions">
+        <button id="makeTitle" type="button">Suggest a title</button>
+        <button id="makeTags" class="secondary" type="button">Suggest hashtags</button>
+        <button id="correctText" class="secondary" type="button">Clean up text</button>
+    </div>
+    <div id="aiResult" aria-live="polite">Your suggestions will appear here.</div>
+    <button id="copyResult" class="secondary" type="button">Copy result</button>
+
+    <div class="preference-row">
+        <div><strong>AI subtitles</strong><p>Speech recognition and subtitle generation integration.</p></div>
+        <span>Coming next</span>
+    </div>
+    <div class="preference-row">
+        <div><strong>AI voice search</strong><p>Voice input and speech correction.</p></div>
+        <span>Coming next</span>
+    </div>
+    </section>
+
+    <section class="settings-category" id="settings-about">
+    <h3>About Meu Play</h3>
+    <p class="muted">Your personal video-sharing project.</p>
+    <h3 class="legal-policy-heading">LEGAL &amp; POLICIES</h3>
+    <div class="legal-policy-grid">
+        <a class="legal-policy-card" href="{{ url_for('community_guidelines') }}">
+            <span class="legal-policy-icon" aria-hidden="true">🤝</span>
+            <span>
+                <strong>Community Guidelines</strong>
+                <small>Learn how we keep Meu Play respectful and safe.</small>
+            </span>
+        </a>
+        <a class="legal-policy-card" href="{{ url_for('privacy_policy') }}">
+            <span class="legal-policy-icon" aria-hidden="true">🔐</span>
+            <span>
+                <strong>Privacy Policy</strong>
+                <small>Understand what information the app handles.</small>
+            </span>
+        </a>
+        <a class="legal-policy-card" href="{{ url_for('terms_conditions') }}">
+            <span class="legal-policy-icon" aria-hidden="true">📜</span>
+            <span>
+                <strong>Terms and Conditions</strong>
+                <small>Read the rules for using Meu Play.</small>
+            </span>
+        </a>
+    </div>
+    </section>
+
+    </div>
+    </div>
+
+    <div class="settings-actions">
+        <button id="saveSettings" type="button">Save settings</button>
+        <a class="home-link" href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+    <p id="status" class="muted" aria-live="polite"></p>
+</section>
+        </section>
+</main>
+    </div>
+
+{% include "_navigation.html" %}
+<script>
+const activeSection = {{ active_tab|tojson }};
+const profilePanels = {
+    profile: document.getElementById("profile-panel"),
+    downloads: document.getElementById("downloads-panel"),
+    settings: document.getElementById("settings-panel")
+};
+
+function activateProfileTab(tab) {
+    if (!Object.prototype.hasOwnProperty.call(profilePanels, tab)) return;
+    Object.entries(profilePanels).forEach(([name, panel]) => {
+        panel.hidden = name !== tab;
+    });
+    document.querySelectorAll(".section-tab").forEach(link => {
+        link.setAttribute("aria-selected", String(link.hash === `#${tab}`));
+    });
+}
+
+document.querySelectorAll(".section-tab").forEach(link => {
+    link.addEventListener("click", event => {
+        const tab = link.hash.slice(1);
+        if (!Object.prototype.hasOwnProperty.call(profilePanels, tab)) return;
+        event.preventDefault();
+        activateProfileTab(tab);
+        const url = new URL(window.location.href);
+        url.searchParams.set("tab", tab);
+        url.hash = tab;
+        window.history.pushState({ tab }, "", url);
+        document.getElementById(tab)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+});
+
+window.addEventListener("popstate", () => {
+    const tab = new URLSearchParams(window.location.search).get("tab") || "profile";
+    activateProfileTab(tab);
+});
+
+activateProfileTab(activeSection);
+const requestedAnchor = window.location.hash.slice(1);
+const scrollTarget = requestedAnchor && document.getElementById(requestedAnchor)
+    ? document.getElementById(requestedAnchor)
+    : document.getElementById(activeSection);
+if (scrollTarget) {
+    scrollTarget.scrollIntoView();
+}
+
+const settingIds = [
+    "theme", "saveHistory"
+];
+const serverSettings = {{ settings_preferences|tojson }};
+const settingsUserSignedIn = {{ settings_user_signed_in|tojson }};
+const settingsCsrfToken = {{ csrf_token|tojson }};
+const saveSettingsUrl = {{ url_for('save_settings_preferences')|tojson }};
+const clearWatchHistoryUrl = {{ url_for('clear_watch_history')|tojson }};
+
+function applyTheme(theme) {
+    const selected = theme === "system"
+        ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+        : theme;
+    document.body.classList.toggle("light", selected === "light");
+}
+
+function loadSettings() {
+    settingIds.forEach(id => {
+        const element = document.getElementById(id);
+        const saved = settingsUserSignedIn
+            ? (id === "saveHistory"
+                ? String(serverSettings.save_history)
+                : serverSettings.theme)
+            : localStorage.getItem("meutube_" + id);
+        if (saved !== null) {
+            if (element.type === "checkbox") element.checked = saved === "true";
+            else element.value = saved;
+        } else if (element.type === "checkbox") {
+            element.checked = id === "saveHistory";
+        }
+    });
+    applyTheme(document.getElementById("theme").value);
+}
+
+async function saveSettings() {
+    const status = document.getElementById("status");
+    const preferences = {
+        theme: document.getElementById("theme").value,
+        save_history: document.getElementById("saveHistory").checked
+    };
+    applyTheme(document.getElementById("theme").value);
+    try {
+        const response = await fetch(saveSettingsUrl, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-Token": settingsCsrfToken
+            },
+            body: JSON.stringify(preferences)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Request failed.");
+        settingIds.forEach(id => {
+            const element = document.getElementById(id);
+            localStorage.setItem(
+                "meutube_" + id,
+                element.type === "checkbox" ? String(element.checked) : element.value
+            );
+        });
+        status.textContent = settingsUserSignedIn
+            ? "Theme and watch-history preferences saved to your account."
+            : "Theme and watch-history preferences saved for this browser session.";
+    } catch (error) {
+        status.textContent = `Preferences could not be saved: ${error.message}`;
+    }
+}
+
+function topicText() {
+    return document.getElementById("topic").value.trim();
+}
+
+function showAiResult(text) {
+    document.getElementById("aiResult").textContent = text;
+}
+
+document.getElementById("saveSettings").addEventListener("click", saveSettings);
+document.getElementById("theme").addEventListener("change", event => applyTheme(event.target.value));
+document.getElementById("clearSettings").addEventListener("click", () => {
+    if (!confirm("Reset Meu Play preferences to their defaults?")) return;
+    document.getElementById("theme").value = "system";
+    document.getElementById("saveHistory").checked = true;
+    saveSettings();
+});
+document.getElementById("clearWatchHistory").addEventListener("click", async () => {
+    if (!confirm("Clear all watch history for this browser or signed-in account?")) return;
+    const status = document.getElementById("status");
+    try {
+        const response = await fetch(clearWatchHistoryUrl, {
+            method: "POST",
+            headers: { "X-CSRF-Token": settingsCsrfToken }
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Request failed.");
+        status.textContent = `Watch history cleared (${result.deleted} record${result.deleted === 1 ? "" : "s"}).`;
+    } catch (error) {
+        status.textContent = `Watch history could not be cleared: ${error.message}`;
+    }
+});
+document.getElementById("requestMicrophonePermission").addEventListener("click", async event => {
+    const button = event.currentTarget;
+    const status = document.getElementById("permissionStatus");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = "Microphone access requires a supported browser and a secure connection (HTTPS or localhost).";
+        return;
+    }
+
+    button.disabled = true;
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(track => track.stop());
+        status.textContent = "Microphone access is allowed. Voice search will listen only when you start it.";
+    } catch (error) {
+        if (error.name === "NotAllowedError" || error.name === "PermissionDeniedError") {
+            status.textContent = "Microphone access was denied. Allow it in your browser's site settings to use voice search.";
+        } else if (error.name === "NotFoundError" || error.name === "DevicesNotFoundError") {
+            status.textContent = "No microphone was found. Connect a microphone and try again.";
+        } else {
+            status.textContent = `Microphone access could not be checked: ${error.message || error.name || "unknown error"}`;
+        }
+    } finally {
+        button.disabled = false;
+    }
+});
+document.getElementById("makeTitle").addEventListener("click", () => {
+    const topic = topicText();
+    if (!topic) return showAiResult("Enter a video topic first.");
+    showAiResult("Title idea: " + topic.replace(/[.!?]+$/g, "") + " | Meu Play");
+});
+document.getElementById("makeTags").addEventListener("click", () => {
+    const topic = topicText();
+    if (!topic) return showAiResult("Enter a video topic first.");
+    const tags = topic.toLowerCase().match(/[a-z0-9]+/g) || [];
+    showAiResult([...new Set(["#Meu Play", ...tags.map(tag => "#" + tag)])].join(" "));
+});
+document.getElementById("correctText").addEventListener("click", () => {
+    const topic = topicText();
+    if (!topic) return showAiResult("Enter text to clean up first.");
+    showAiResult(topic.replace(/\s+/g, " ").trim().replace(/(^\w|[.!?]\s+\w)/g, text => text.toUpperCase()));
+});
+document.getElementById("copyResult").addEventListener("click", async () => {
+    const text = document.getElementById("aiResult").textContent;
+    try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("status").textContent = "Copied.";
+    } catch {
+        document.getElementById("status").textContent = "Copy unavailable. Select the text and copy it manually.";
+    }
+});
+
+loadSettings();
+</script>
+</body>
+</html>
+

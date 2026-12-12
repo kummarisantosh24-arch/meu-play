@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ad campaign review - Meu Play</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #141414;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        article {
+            margin: 18px 0;
+            padding: 20px;
+            background: #252525;
+            border-radius: 12px;
+        }
+        a { color: #ff8878; }
+        .muted { color: #bbb; }
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        input, button {
+            padding: 10px 12px;
+            border: 1px solid #555;
+            border-radius: 8px;
+        }
+        input {
+            background: #1f1f1f;
+            color: white;
+        }
+        button {
+            background: #ff5948;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .reject { background: #555; }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+<main>
+    <h1>Ad campaign review</h1>
+    <p class="muted">
+        Review each campaign manually. Record and verify external payment
+        before approving. Approval does not publish or place the ad.
+    </p>
+    <p><a href="{{ url_for('profile') }}">Back to Profile</a></p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p role="status">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% for campaign in campaigns %}
+    <article>
+        <h2>{{ campaign["campaign_name"] }}</h2>
+        <p>
+            Advertiser: {{ campaign["advertiser_name"] }} ·
+            Account: {{ campaign["username"] }} ·
+            Category: {{ campaign["category"]|title }}
+        </p>
+        <p>{{ campaign["description"] }}</p>
+        <p>
+            <a href="{{ campaign['destination_url'] }}"
+               target="_blank" rel="noopener noreferrer">
+                Open advertiser destination
+            </a>
+        </p>
+        <p>
+            Contact: {{ campaign["contact_email"] }} ·
+            Fee: {% if campaign["currency"] == "INR" %}₹{% else %}${% endif %}{{ "%.2f"|format(campaign["amount_minor"] / 100) }}
+            {{ campaign["currency"] }} ·
+            Payment: {{ campaign["payment_status"]|title }} ·
+            Review: {{ campaign["status"]|replace("_", " ")|title }}
+        </p>
+        {% if campaign["category"] == "medicine" %}
+        <p class="muted">
+            Medicine campaign: verify applicable advertising, authorization,
+            and product-claim requirements before accepting.
+        </p>
+        {% endif %}
+        {% if campaign["desired_start_date"] or campaign["desired_end_date"] %}
+        <p class="muted">
+            Requested dates: {{ campaign["desired_start_date"] or "Not set" }}
+            to {{ campaign["desired_end_date"] or "Not set" }}
+        </p>
+        {% endif %}
+
+        {% if campaign["status"] == "pending_review" %}
+        <form method="post"
+              action="{{ url_for('update_ad_campaign_review', campaign_id=campaign['id']) }}">
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token }}">
+            <input type="hidden" name="action" value="mark_paid">
+            <input name="payment_reference" maxlength="200"
+                   placeholder="Verified external payment reference"
+                   aria-label="Verified external payment reference" required>
+            <button type="submit">Record payment received</button>
+        </form>
+        <form method="post"
+              action="{{ url_for('update_ad_campaign_review', campaign_id=campaign['id']) }}">
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token }}">
+            <input type="hidden" name="action" value="approve">
+            <button type="submit">Approve request</button>
+        </form>
+        <form method="post"
+              action="{{ url_for('update_ad_campaign_review', campaign_id=campaign['id']) }}">
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token }}">
+            <input type="hidden" name="action" value="reject">
+            <button class="reject" type="submit">Reject request</button>
+        </form>
+        {% endif %}
+    </article>
+    {% else %}
+    <p>No campaign requests yet.</p>
+    {% endfor %}
+</main>
+</body>
+</html>
+

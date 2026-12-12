@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Play Settings</title>
+
+<style>
+:root {
+  --bg: #111114;
+  --panel: #202024;
+  --text: #ffffff;
+  --muted: #b8b8c2;
+  --accent: #ff7139;
+}
+body.light {
+  --bg: #f5f5f7;
+  --panel: #ffffff;
+  --text: #171717;
+  --muted: #666666;
+  --accent: #e95722;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .2s;
+}
+header {
+  padding: 18px 5%;
+  background: var(--panel);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.logo {
+  color: var(--accent);
+  font-size: 23px;
+  font-weight: bold;
+}
+a { color: inherit; text-decoration: none; }
+main { max-width: 950px; margin: 25px auto; padding: 0 16px; }
+h1 { font-size: 30px; }
+.subtitle, .muted { color: var(--muted); }
+.section {
+  background: var(--panel);
+  padding: 20px;
+  margin: 16px 0;
+  border-radius: 16px;
+}
+.setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #7773;
+}
+.setting:last-child { border-bottom: 0; }
+.setting p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+input, select, textarea {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid #7777;
+  padding: 10px;
+  border-radius: 8px;
+  max-width: 55%;
+}
+button, .button {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  padding: 11px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button.secondary { background: #7774; color: var(--text); }
+button.danger { background: #b3261e; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+#aiResult {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  margin-top: 12px;
+}
+nav { display: flex; gap: 14px; flex-wrap: wrap; }
+small { color: var(--muted); }
+@media(max-width:600px) {
+  .setting { align-items: flex-start; }
+  .setting input, .setting select { max-width: 48%; }
+  h1 { font-size: 25px; }
+}
+</style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+
+<body>
+<header>
+  <a class="logo" href="{{ url_for('home') }}">
+    <span class="site-logo-mark"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span> Meu Play
+  </a>
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('profile') }}">Profile</a>
+    <a href="{{ url_for('create') }}">Create</a>
+  </nav>
+</header>
+
+<main>
+  <h1>⚙️ Settings</h1>
+  <p class="subtitle">Personalize your Meu Play experience.</p>
+
+  <section class="section">
+    <h2>👤 Account</h2>
+    <div class="setting">
+      <div><strong>Profile</strong><p>Manage your profile page.</p></div>
+      <a class="button" href="{{ url_for('profile') }}">Open</a>
+    </div>
+    <div class="setting">
+      <div><strong>Account security</strong><p>Account sign-in and security options.</p></div>
+      <span>🔒</span>
+    </div>
+    <small>Sign-in and password management require account functionality to be implemented.</small>
+  </section>
+
+  <section class="section">
+    <h2>🎨 Appearance</h2>
+    <div class="setting">
+      <div><strong>Theme</strong><p>Choose your display style.</p></div>
+      <select id="theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="system">System</option>
+      </select>
+    </div>
+    <div class="setting">
+      <div><strong>Language</strong><p>Choose your preferred language.</p></div>
+      <select id="language">
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Telugu">Telugu</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>▶ Playback and downloads</h2>
+    <div class="setting">
+      <div><strong>Preferred video quality</strong><p>Default quality for playback.</p></div>
+      <select id="quality">
+        <option>Auto</option>
+        <option>1080p</option>
+        <option>720p</option>
+        <option>480p</option>
+        <option>360p</option>
+      </select>
+    </div>
+    <div class="setting">
+      <div><strong>Download preference</strong><p>Choose how you want to save videos.</p></div>
+      <select id="downloadLocation">
+        <option value="ask">Ask each time</option>
+        <option value="device">Device / Gallery</option>
+        <option value="drive">Google Drive</option>
+      </select>
+    </div>
+    <p class="muted">Your browser controls file downloads. Gallery saving depends on your device. Saving directly to Google Drive requires a separate Drive integration and permission.</p>
+  </section>
+
+  <section class="section">
+    <h2>🔔 Notifications</h2>
+    <div class="setting">
+      <div><strong>App notifications</strong><p>Enable notification preferences.</p></div>
+      <input type="checkbox" id="notifications">
+    </div>
+    <div class="setting">
+      <div><strong>AI suggestions</strong><p>Show creative suggestions in the app.</p></div>
+      <input type="checkbox" id="suggestions">
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🛡️ Privacy and history</h2>
+    <div class="setting">
+      <div><strong>Save watch history</strong><p>Preference for future history tracking.</p></div>
+      <input type="checkbox" id="saveHistory">
+    </div>
+    <div class="setting">
+      <div><strong>Save search history</strong><p>Preference for future search tracking.</p></div>
+      <input type="checkbox" id="saveSearch">
+    </div>
+    <div class="actions">
+      <button class="secondary" id="clearSettings">Reset preferences</button>
+    </div>
+    <p class="muted">These preferences do not delete existing server-side history or database records.</p>
+  </section>
+
+  <section class="section">
+    <h2>✨ Meu Play AI Studio</h2>
+    <p class="muted">Try these starter tools. These examples use simple browser-side rules, not a connected AI model.</p>
+
+    <label for="topic">Video topic or idea</label>
+    <textarea id="topic" rows="3" style="display:block;max-width:100%;width:100%;margin:10px 0" placeholder="Example: Funny Telugu college moments"></textarea>
+
+    <div class="actions">
+      <button id="makeTitle">✨ Suggest a title</button>
+      <button id="makeTags" class="secondary"># Suggest hashtags</button>
+      <button id="correctText" class="secondary">✓ Clean up text</button>
+    </div>
+
+    <div id="aiResult" aria-live="polite">Your suggestions will appear here.</div>
+    <button id="copyResult" class="secondary">Copy result</button>
+
+    <div class="setting">
+      <div><strong>AI subtitles</strong><p>Speech recognition and subtitle generation integration.</p></div>
+      <span>Coming next</span>
+    </div>
+    <div class="setting">
+      <div><strong>AI voice search</strong><p>Voice input and speech correction.</p></div>
+      <span>Coming next</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>ℹ️ About Meu Play</h2>
+    <p class="muted">Your personal video-sharing project.</p>
+    <div class="setting"><strong>Terms and conditions</strong><span>To be added</span></div>
+    <div class="setting"><strong>Privacy policy</strong><span>To be added</span></div>
+  </section>
+
+  <div class="actions">
+    <button id="saveSettings">Save settings</button>
+    <a class="button" href="{{ url_for('home') }}">Back to Home</a>
+  </div>
+  <p id="status" class="muted" aria-live="polite"></p>
+</main>
+
+{% include "_navigation.html" %}
+
+<script>
+const ids = [
+  "theme", "language", "quality", "downloadLocation",
+  "notifications", "suggestions", "saveHistory", "saveSearch"
+];
+
+function applyTheme(theme) {
+  const selected = theme === "system"
+    ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+    : theme;
+  document.body.classList.toggle("light", selected === "light");
+}
+
+function loadSettings() {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    const saved = localStorage.getItem("meutube_" + id);
+    if (saved !== null) {
+      if (el.type === "checkbox") el.checked = saved === "true";
+      else el.value = saved;
+    } else if (el.type === "checkbox") {
+      el.checked = id === "suggestions" || id === "saveHistory" || id === "saveSearch";
+    }
+  });
+  applyTheme(document.getElementById("theme").value);
+}
+
+function saveSettings() {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    localStorage.setItem(
+      "meutube_" + id,
+      el.type === "checkbox" ? String(el.checked) : el.value
+    );
+  });
+  applyTheme(document.getElementById("theme").value);
+  document.getElementById("status").textContent = "Preferences saved on this browser.";
+}
+
+document.getElementById("saveSettings").addEventListener("click", saveSettings);
+document.getElementById("theme").addEventListener("change", e => applyTheme(e.target.value));
+
+document.getElementById("clearSettings").addEventListener("click", () => {
+  if (!confirm("Reset all Meu Play settings on this browser?")) return;
+  ids.forEach(id => localStorage.removeItem("meutube_" + id));
+  loadSettings();
+  document.getElementById("status").textContent = "Preferences reset.";
+});
+
+function getTopic() {
+  return document.getElementById("topic").value.trim();
+}
+
+function showResult(text) {
+  document.getElementById("aiResult").textContent = text;
+}
+
+document.getElementById("makeTitle").addEventListener("click", () => {
+  const topic = getTopic();
+  if (!topic) return showResult("Enter a video topic first.");
+  showResult("Title idea: " + topic.replace(/[.!?]+$/g, "") + " | Meu Play");
+});
+
+document.getElementById("makeTags").addEventListener("click", () => {
+  const topic = getTopic();
+  if (!topic) return showResult("Enter a video topic first.");
+  const tags = topic.toLowerCase().match(/[a-z0-9]+/g) || [];
+  showResult([...new Set(["#Meu Play", ...tags.map(t => "#" + t)])].join(" "));
+});
+
+document.getElementById("correctText").addEventListener("click", () => {
+  const topic = getTopic();
+  if (!topic) return showResult("Enter text to clean up first.");
+  showResult(topic.replace(/\s+/g, " ").trim().replace(/(^\w|[.!?]\s+\w)/g, s => s.toUpperCase()));
+});
+
+document.getElementById("copyResult").addEventListener("click", async () => {
+  const text = document.getElementById("aiResult").textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById("status").textContent = "Copied.";
+  } catch {
+    document.getElementById("status").textContent = "Copy unavailable. Select the text and copy it manually.";
+  }
+});
+
+loadSettings();
+</script>
+</body>
+</html>

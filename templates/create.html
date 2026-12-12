@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create - Meu Play</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #141414;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 20px 6%;
+            background: #202020;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: #ff795f;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            background: #333;
+            padding: 10px 16px;
+            border-radius: 8px;
+        }
+
+        main {
+            width: 90%;
+            max-width: 750px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #bbb;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .form-card {
+            background: #222;
+            border: 1px solid #363636;
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #444;
+            background: #171717;
+            color: white;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #ff795f;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #555;
+            background: #191919;
+            border-radius: 10px;
+            color: #ddd;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        #preview {
+            display: none;
+            width: 100%;
+            max-height: 300px;
+            margin-top: 15px;
+            border-radius: 10px;
+            background: black;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #ff9a70, #ff604e);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .notice {
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 16px;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            padding: 25px 10px;
+        }
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="{{ url_for('home') }}">
+            <span class="site-logo-mark"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span> Meu Play
+        </a>
+        <a class="back-link" href="{{ url_for('home') }}">← Home</a>
+    </header>
+
+    <main>
+        <h1>Create a Video</h1>
+        <p class="subtitle">
+            Share your favourite moments with the Meu Play community.
+        </p>
+
+        <div class="form-card">
+            {% for category, message in get_flashed_messages(with_categories=true) %}
+                <p class="notice">{{ message }}</p>
+            {% endfor %}
+
+            <form action="{{ url_for('create') }}" method="POST">
+                <div class="field">
+                    <label for="title">Video title</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+
+                <div class="field">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description"></textarea>
+                </div>
+
+                <button class="submit-btn" type="submit">Continue</button>
+            </form>
+        </div>
+    </main>
+    <footer>Meu Play</footer>
+    {% include "_navigation.html" %}
+</body>
+</html>
+
+<form method="POST"
+      action="/upload"
+      enctype="multipart/form-data">
+
+    <h2>Upload Your Video</h2>
+
+    <input type="file"
+           name="video"
+           accept="video/*"
+           required>
+
+    <button type="submit">
+        Upload Video
+    </button>
+
+</form>

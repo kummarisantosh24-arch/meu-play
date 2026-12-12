@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch Later - Meu Play</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; font-family: Arial, sans-serif; background: #141414; color: #f5f5f5; }
+main { max-width: 900px; margin: auto; }
+a { color: #ff555f; text-decoration: none; }
+.video { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding: 18px; margin: 14px 0; background: #242424; border-radius: 12px; }
+.video h2 { margin: 0; font-size: 18px; }
+button { padding: 10px 14px; border: 0; border-radius: 8px; background: #d93643; color: white; cursor: pointer; }
+.empty { padding: 28px; background: #242424; border-radius: 12px; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="{{ url_for('profile') }}">&#8592; Back to Profile</a></p>
+<h1>Watch Later</h1>
+<p>Your saved videos are collected here.</p>
+{% if saved_videos %}
+    {% for video in saved_videos %}
+    <article class="video">
+        <h2><a href="{{ url_for('watch', video_id=video['id']) }}">{{ video['title'] }}</a></h2>
+        <form method="post" action="{{ url_for('toggle_video_save', video_id=video['id']) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="return_to" value="watch_later">
+            <button type="submit">Remove</button>
+        </form>
+    </article>
+    {% endfor %}
+{% else %}
+    <section class="empty">
+        <h2>No saved videos yet</h2>
+        <p>Use Save on a video's watch page to add it here.</p>
+        <a href="{{ url_for('home') }}">Explore videos</a>
+    </section>
+{% endif %}
+</main>
+{% include "_navigation.html" %}
+</body>
+</html>

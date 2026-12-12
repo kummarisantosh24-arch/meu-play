@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Meu Play</string>
+    <string name="file_picker_unavailable">No file picker is available.</string>
+    <string name="download_https_only">Only secure HTTPS downloads are supported.</string>
+    <string name="download_started">Download started. Check your Downloads folder.</string>
+    <string name="download_failed">Could not start the download.</string>
+    <string name="download_failed_details">Could not start the download: %1$s</string>
+    <string name="no_browser">No app is available to open this link.</string>
+</resources>

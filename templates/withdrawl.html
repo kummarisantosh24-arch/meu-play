@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>`r`n    <meta charset="UTF-8">
+    <title>Meu Play Withdrawals</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='wallet.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <strong><span class="site-logo-mark"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span> Meu Play Withdrawals</strong>
+    <a href="{{ url_for('wallet') }}">My Wallet</a>
+</div>
+
+<div class="container">
+    <h1>Withdrawals 🏦</h1>
+
+    <div class="card">
+        <h2>Available Balance</h2>
+        <div class="amount">₹{{ available }}</div>
+
+        <p>Real withdrawals are not enabled yet.</p>
+        <p>A verified payment account and approved payout
+           system must be connected before requesting money.</p>
+    </div>
+
+    <div class="card">
+        <h2>Withdrawal History</h2>
+        <p>No real withdrawal requests yet.</p>
+    </div>
+
+    <a class="btn" href="{{ url_for('wallet') }}">Back to Wallet</a>
+</div>
+
+</body>
+</html>

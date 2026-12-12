@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Play Wallet</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='wallet.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <strong>
+        <span class="site-logo-mark"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span> Meu Play Wallet
+    </strong>
+    <a href="{{ url_for('home') }}">Home</a>
+</div>
+
+<div class="container">
+    <h1>My Wallet 💰</h1>
+    <p>View your creator earnings and payment records.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Available Balance</h3>
+            <div class="amount">₹{{ available }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Pending Earnings</h3>
+            <div class="amount">₹{{ pending }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Earnings</h3>
+            <div class="amount">₹{{ total }}</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Wallet Services</h2>
+        <p><a class="btn" href="{{ url_for('earnings') }}">My Earnings</a></p>
+        <p><a class="btn" href="{{ url_for('payments') }}">Payments</a></p>
+        <p><a class="btn" href="{{ url_for('transactions') }}">Transactions</a></p>
+        <p><a class="btn" href="{{ url_for('withdrawal') }}">Withdrawals</a></p>
+    </div>
+
+    <p><small>Demonstration balances only. No real money is held or transferred.</small></p>
+</div>
+
+{% include "_navigation.html" %}
+</body>
+</html>

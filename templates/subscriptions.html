@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subscriptions - Meu Play</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #141414;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+        a { color: #ff6b52; }
+        main { max-width: 760px; margin: 40px auto; }
+        .empty-state {
+            padding: 24px;
+            background: #252525;
+            border-radius: 12px;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+    <main>
+        <h1>Subscriptions</h1>
+        <section class="empty-state">
+            <p>You are not subscribed to any channels yet.</p>
+            <a href="{{ url_for('home') }}">Explore videos</a>
+        </section>
+        <p><a href="{{ url_for('home') }}">Back to Meu Play</a></p>
+    </main>
+{% include "_navigation.html" %}
+</body>
+</html>
+

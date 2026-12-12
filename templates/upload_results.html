@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Upload status - Meu Play</title>
+    <style>
+        body {
+            max-width: 700px;
+            margin: 36px auto;
+            padding: 0 18px;
+            background: #141414;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+        }
+        a { color: #ff7777; }
+        li { margin: 10px 0; }
+        .notice {
+            padding: 14px;
+            border: 1px solid #764b36;
+            border-radius: 8px;
+            background: #2a211c;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+    <h1>Upload status</h1>
+
+    {% if jobs %}
+        <p>These videos are being safety-reviewed before they are published:</p>
+        <ul>
+            {% for job in jobs %}
+                <li>
+                    <a href="{{ url_for('moderation_review_page', job_id=job.id) }}">
+                        {{ job.title }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if failures %}
+        <section class="notice" role="alert">
+            <h2>Some videos could not be queued</h2>
+            <p>
+                They were not saved or published. The site owner must check the
+                Render service logs and configure
+                <code>MEUTUBE_MODERATION_BUCKET</code> and
+                <code>GOOGLE_APPLICATION_CREDENTIALS_JSON</code>, with the
+                required Google Cloud APIs and permissions. See
+                <code>VIDEO_MODERATION.md</code>.
+            </p>
+            <ul>
+                {% for filename in failures %}
+                    <li>{{ filename }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    <p><a href="{{ url_for('home') }}">Return to Meu Play</a></p>
+    <p><a href="{{ url_for('mini_videos') }}">Go to Mini Videos</a></p>
+</body>
+</html>
+

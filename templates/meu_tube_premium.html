@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>`r`n    <meta charset="UTF-8">
+    <title>Meu Play Premium</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 350px;
+            border-radius: 12px;
+        }
+
+        button {
+            background: #222;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+
+<h1>🏆 Meu Play Premium</h1>
+<p>Choose your video access option</p>
+
+<div class="card">
+    <h2>💎 Premium Videos</h2>
+    <p>Access videos with a premium subscription.</p>
+    <button onclick="location.href='/premium-videos'">
+        Explore Premium
+    </button>
+</div>
+
+<div class="card">
+    <h2>🔒 Paid Videos</h2>
+    <p>Purchase individual videos to watch.</p>
+    <button onclick="location.href='/paid-videos'">
+        Explore Paid Videos
+    </button>
+</div>
+
+</body>
+</html>

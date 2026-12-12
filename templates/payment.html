@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>`r`n    <meta charset="UTF-8">
+    <title>Meu Play Payments</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='wallet.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <strong><span class="site-logo-mark"><img src="{{ url_for('static', filename='meu-play-logo.svg') }}" alt="" width="100%" height="100%"></span> Meu Play Payments</strong>
+    <a href="{{ url_for('wallet') }}">My Wallet</a>
+</div>
+
+<div class="container">
+    <h1>Payments 💳</h1>
+
+    <div class="card">
+        <h2>Payment Centre</h2>
+        <p>View your payment records and settlement information.</p>
+
+        <p>Payment provider: Not connected</p>
+        <p>Payment status: Demo mode</p>
+
+        <hr>
+
+        <h3>Payment methods</h3>
+        <p>Payment gateway integration will be added later.</p>
+        <p>Bank payouts will require verified payment arrangements.</p>
+    </div>
+
+    <a class="btn" href="{{ url_for('transactions') }}">
+        View Transactions
+    </a>
+</div>
+
+</body>
+</html>
