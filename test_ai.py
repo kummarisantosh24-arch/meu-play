@@ -1,5 +1,5 @@
 # ============================================
-# Meu Tube AI Assistant
+# Meu Play AI Assistant
 # Video Summary, Explanation & Language Detection
 # ============================================
 
@@ -45,7 +45,7 @@ class AIAssistantTests(unittest.TestCase):
 
 if __name__ == "__main__":
     print("=" * 40)
-    print("       Meu Tube AI Assistant")
+    print("           Meu Play AI Assistant")
     print("=" * 40)
 
     print("\nVIDEO SUMMARY")
@@ -54,12 +54,12 @@ if __name__ == "__main__":
 
     print("\nVIDEO EXPLANATION")
     print("-" * 40)
-    print(explain_video(transcript, "What is Meu Tube?"))
+    print(explain_video(transcript, "What is Meu Play?"))
 
     print("\nVIDEO LANGUAGE")
     print("-" * 40)
     print(detect_video_language("te"))
 
     print("\n" + "=" * 40)
-    print("Meu Tube AI Assistant Test Completed")
+    print("       Meu Play AI Assistant Test Completed")
     print("=" * 40)

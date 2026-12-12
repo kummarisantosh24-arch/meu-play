@@ -56,6 +56,6 @@ if __name__ == "__main__":
     print("Available buckets:", names)
 
     if BUCKET in names:
-        print("Meu Tube storage bucket found!")
+        print("Meu Play storage bucket found!")
     else:
         print("Bucket not found. Check SUPABASE_BUCKET.")

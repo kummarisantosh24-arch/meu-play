@@ -1,12 +1,12 @@
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-# MEU TUBE OFFICIAL AD
+# MEU PLAY OFFICIAL AD
 WIDTH, HEIGHT = 1920, 1080
 FPS = 24
 DURATION = 60
 
-# MEU TUBE RED BRANDING
+# MEU PLAY RED BRANDING
 RED = (255, 0, 59)
 BLACK = (10, 5, 8)
 WHITE = (255, 255, 255)
@@ -14,7 +14,7 @@ WHITE = (255, 255, 255)
 # Advertisement scenes
 screens = [
     (0, 7, [
-        "MEU TUBE",
+        "MEU PLAY",
         "Ab Entertainment Ka Future Badalega!"
     ]),
     (7, 16, [
@@ -41,11 +41,11 @@ screens = [
         "Create. Upload. Grow."
     ]),
     (50, 56, [
-        "MEU TUBE",
+        "MEU PLAY",
         "Aapki Nayi Digital Duniya!"
     ]),
     (56, 60, [
-        "MEU TUBE",
+        "MEU PLAY",
         "Founder: K. Santosh (SK Creator)",
         "Instagram: @soft__coders",
         "meu-tube.onrender.com"
@@ -136,12 +136,12 @@ def main():
     ).with_duration(DURATION)
 
     video.write_videofile(
-        "MEU_TUBE_OFFICIAL_AD.mp4",
+        "MEU_PLAY_OFFICIAL_AD.mp4",
         fps=FPS,
         codec="libx264",
         audio=False
     )
-    print("MEU TUBE OFFICIAL AD CREATED SUCCESSFULLY!")
+    print("MEU PLAY OFFICIAL AD CREATED SUCCESSFULLY!")
 
 
 if __name__ == "__main__":

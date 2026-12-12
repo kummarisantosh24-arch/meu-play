@@ -10,4 +10,4 @@ This Android app opens the deployed Meu Play website in a WebView. Sign-in cooki
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-The app loads `https://meu-tube.onrender.com/`. Change `START_URL` and `SITE_HOST` in `app/src/main/java/com/meutube/app/MainActivity.java` if the production site uses another host.
+The app loads `https://meu-tube.onrender.com/`. Change `START_URL` and `SITE_HOST` in `app/src/main/java/com/meuplay/app/MainActivity.java` if the production site uses another host.

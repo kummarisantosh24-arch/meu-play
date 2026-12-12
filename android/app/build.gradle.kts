@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.meutube.app"
+    namespace = "com.meuplay.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.meutube.app"
+        applicationId = "com.meuplay.app"
         minSdk = 23
         targetSdk = 35
         versionCode = 1

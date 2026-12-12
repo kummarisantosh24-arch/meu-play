@@ -1,4 +1,4 @@
-import os
+﻿import os
 import shutil
 import subprocess
 import uuid
@@ -209,7 +209,7 @@ def get_secret_key():
     if configured_key:
         return configured_key
 
-    key_file = BASE_DIR / ".meutube_secret_key"
+    key_file = BASE_DIR / ".meuplay_secret_key"
     try:
         stored_key = key_file.read_text(encoding="utf-8").strip()
         if stored_key:
@@ -3139,8 +3139,9 @@ h1 {
 </body>
 </html>
 """
+@app.route('/meu-play-premium')
 @app.route('/meu-tube-premium')
-def meu_tube_premium():
+def meu_play_premium():
     return flask.redirect(flask.url_for("premium"))
 
 

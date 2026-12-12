@@ -1,4 +1,4 @@
-package com.meutube.meu_tube_mobile
+package com.meuplay.meu_play_mobile
 
 import io.flutter.embedding.android.FlutterActivity
 

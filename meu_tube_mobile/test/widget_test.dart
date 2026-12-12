@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:meu_tube_mobile/main.dart';
+import 'package:meu_play_mobile/main.dart';
 
 void main() {
   testWidgets('mobile navigation switches between Meu Play sections', (

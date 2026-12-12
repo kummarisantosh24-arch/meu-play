@@ -1,4 +1,4 @@
-package com.meutube.app;
+package com.meuplay.app;
 
 import android.app.DownloadManager;
 import android.app.Activity;

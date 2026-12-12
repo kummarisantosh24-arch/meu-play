@@ -15,4 +15,4 @@ if not url or not key:
 
 supabase = create_client(url, key)
 
-print("Meu Tube cloud storage client initialized!")
+print("Meu Play cloud storage client initialized!")

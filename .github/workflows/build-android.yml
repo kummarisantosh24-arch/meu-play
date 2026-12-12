@@ -1,4 +1,4 @@
-﻿name: Build Meu Tube Android APK
+name: Build Meu Play Android APK
 
 on:
   workflow_dispatch:
@@ -38,7 +38,7 @@ jobs:
         working-directory: meu_tube_mobile
         run: flutter build apk --release
 
-      - name: Upload Meu Tube APK
+      - name: Upload Meu Play APK
         uses: actions/upload-artifact@v4
         with:
           name: Meu-Tube-Android-APK
